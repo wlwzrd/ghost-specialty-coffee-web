@@ -66,26 +66,25 @@ Si cambias `amplify-redirects.json`, vuelve a pegarlo: Amplify no lo toma del re
 
 ## 4. Dominio ghostcoffee.com.co (GoDaddy)
 
-El dominio sigue registrado en GoDaddy (se renueva allá). Lo que cambia es quién maneja el DNS.
+El dominio está registrado en GoDaddy y **el DNS se quedó en GoDaddy** (no se usa Route 53). La web se sirve en `www.ghostcoffee.com.co`; la raíz `ghostcoffee.com.co` se reenvía a `www`, porque GoDaddy no deja apuntar la raíz a Amplify con un CNAME.
 
-### Opción recomendada: DNS en Route 53
+### Cómo está configurado
 
-Como el resto de la infraestructura va a estar en AWS, lo más simple es pasar el DNS a Route 53 (cuesta unos USD 0,50 al mes por la zona). Amplify crea solo los registros, el certificado HTTPS y la raíz `ghostcoffee.com.co` funciona sin trucos.
+| Nombre en GoDaddy | Tipo | Apunta a |
+| --- | --- | --- |
+| `_xxxx...` (lo da Amplify) | CNAME | Validación del certificado HTTPS (`...acm-validations.aws`). No borrar: renueva el certificado. |
+| `www` | CNAME | `xxxxx.cloudfront.net` (lo da Amplify para `main`) |
+| `dev` | CNAME | El valor que da Amplify para `develop` |
+| `@` (raíz) | Forwarding | `https://www.ghostcoffee.com.co`, permanente (301) |
 
-1. **Antes de tocar nada**, en GoDaddy → *Mis productos* → `ghostcoffee.com.co` → **DNS**, anota (o exporta) todos los registros. Si hay correo con el dominio (registros **MX**, y TXT de SPF/DKIM), hay que copiarlos a Route 53 o el correo deja de llegar.
-2. AWS → **Route 53 → Hosted zones → Create hosted zone** → `ghostcoffee.com.co`, pública. Copia los 4 servidores de nombres (NS) que te da.
-3. Crea en Route 53 los registros MX/TXT que anotaste en el paso 1 (si los había).
-4. GoDaddy → `ghostcoffee.com.co` → **DNS → Nameservers → Change → "I'll use my own nameservers"** → pega los 4 NS de Route 53. El cambio tarda desde minutos hasta 48 horas.
-5. Amplify → la app → **Hosting → Custom domains → Add domain** → `ghostcoffee.com.co` → **Configure domain**. Deja la raíz y `www` apuntando a `main`, con `www` redirigiendo a la raíz, y agrega el subdominio `dev` apuntando a `develop`. Amplify ve la zona de Route 53 y crea los registros solo.
-6. Espera a que el estado diga **Available** (el certificado puede tardar hasta 1 hora después de que el DNS haya cambiado).
+### Pasos para rehacerlo
 
-### Alternativa: dejar el DNS en GoDaddy
-
-Funciona, pero GoDaddy no deja apuntar la raíz (`ghostcoffee.com.co`) a Amplify con un CNAME. Habría que servir la web en `www.ghostcoffee.com.co` y usar el reenvío (*Forwarding*) de GoDaddy de la raíz a `https://www...`, que a veces falla con HTTPS en la raíz.
-
-1. Amplify → **Custom domains → Add domain** → `ghostcoffee.com.co` → **Configure domain** → elige configurar el DNS manualmente.
-2. En GoDaddy → **DNS**, crea los dos CNAME que muestra Amplify: el de verificación del certificado (nombre raro tipo `_abc123...`) `www` → `xxxxx.cloudfront.net` y `dev` → el valor que muestre para `develop`.
+1. Amplify → **Hosting → Custom domains → Add domain** → `ghostcoffee.com.co` → **Configure domain** → configurar el DNS manualmente. `www` va a `main` y `dev` a `develop`.
+2. En GoDaddy → `ghostcoffee.com.co` → **DNS**, crea los CNAME que muestra Amplify (tabla de arriba).
 3. En GoDaddy → **Forwarding** → reenvía `ghostcoffee.com.co` a `https://www.ghostcoffee.com.co`, permanente (301).
+4. Espera a que Amplify diga **Available** (el certificado puede tardar hasta 1 hora).
+
+Límite: el reenvío de GoDaddy de la raíz puede fallar con `https://ghostcoffee.com.co` (sin www), porque GoDaddy no siempre tiene certificado para su reenvío. Si eso molesta, la salida es pasar el DNS a Route 53 (unos USD 0,50 al mes): se crea la zona, se copian **todos** los registros de GoDaddy (sobre todo MX y TXT del correo), se cambian los nameservers en GoDaddy y Amplify maneja la raíz directamente.
 
 Guía de AWS: [GoDaddy y Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/to-add-a-custom-domain-managed-by-godaddy.html).
 
