@@ -1,0 +1,8 @@
+---
+import VideoFilm from '../components/VideoFilm.astro';
+import { barra } from '../data/copys';
+---
+<section class="bar" id="barra" aria-labelledby="bar-title"><div class="wrap feature">
+  <div><span class="overline">{barra.overline}</span><h2 id="bar-title" set:html={barra.titulo} /><p>{barra.texto}</p></div>
+  <VideoFilm id="latte-film" poster={barra.poster} video={barra.video} label={barra.videoLabel} texto="Reproducir el vertido" />
+</div></section>

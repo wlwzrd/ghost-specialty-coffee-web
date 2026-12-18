@@ -1,14 +1,19 @@
-# Build de AWS Amplify Hosting. La web es estática: no hay que compilar nada,
-# solo comprobar que existan los archivos enlazados y publicar la carpeta public/.
+# Build de AWS Amplify Hosting. Astro genera HTML estático en dist/ y eso es lo que se publica.
+# `npm test` construye la web y corre las pruebas de tests/ (enlaces rotos y CSP); si fallan, no se publica.
 version: 1
 frontend:
   phases:
+    preBuild:
+      commands:
+        - nvm install 22 && nvm use 22
+        - npm ci
     build:
       commands:
-        - node check.mjs
+        - npm test
   artifacts:
-    baseDirectory: public
+    baseDirectory: dist
     files:
       - '**/*'
   cache:
-    paths: []
+    paths:
+      - node_modules/**/*

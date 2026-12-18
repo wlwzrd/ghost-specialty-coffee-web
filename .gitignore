@@ -3,3 +3,6 @@ node_modules/
 .amplify/
 *-debug.log
 .DS_Store
+dist/
+.astro/
+.env

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../sections/Hero.astro';
+import Barra from '../sections/Barra.astro';
+import Cafe from '../sections/Cafe.astro';
+import Reposteria from '../sections/Reposteria.astro';
+import Cocina from '../sections/Cocina.astro';
+import Visitanos from '../sections/Visitanos.astro';
+import { sitio } from '../data/sitio';
+---
+<BaseLayout titulo={`${sitio.nombre} · Cali`} descripcion={sitio.descripcion} canonica saltar>
+  <Navbar />
+  <main id="contenido">
+    <Hero />
+    <Barra />
+    <Cafe />
+    <Reposteria />
+    <Cocina />
+    <Visitanos />
+  </main>
+  <Footer />
+</BaseLayout>
