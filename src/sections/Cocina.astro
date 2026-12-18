@@ -1,0 +1,9 @@
+---
+import Button from '../components/Button.astro';
+import { cocina } from '../data/copys';
+import { sitio } from '../data/sitio';
+---
+<section class="kitchen" id="cocina" aria-labelledby="kitchen-title"><div class="wrap feature">
+  <figure><img src={cocina.imagen.src} width={cocina.imagen.width} height={cocina.imagen.height} alt={cocina.imagen.alt} loading="lazy" decoding="async"></figure>
+  <div><span class="overline">{cocina.overline}</span><h2 id="kitchen-title" set:html={cocina.titulo} /><p>{cocina.texto}</p><Button href={sitio.carta} variant="arrow">Ver carta</Button></div>
+</div></section>

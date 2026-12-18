@@ -1,0 +1,11 @@
+---
+// Enlace con forma de botón (variant="button") o enlace con flecha (variant="arrow").
+// icon es la flecha decorativa del final: ↗ para enlaces que salen de la web, ↓ para bajar en la página.
+interface Props {
+  href: string;
+  variant?: 'button' | 'arrow';
+  icon?: '↗' | '↓' | '';
+}
+const { href, variant = 'button', icon = '↗' } = Astro.props;
+---
+<a class={variant} href={href}><slot />{icon && <> <span aria-hidden="true">{icon}</span></>}</a>

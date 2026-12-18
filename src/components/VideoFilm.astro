@@ -1,0 +1,19 @@
+---
+// Póster del video con un enlace accesible. El .mp4 solo se carga al pulsar "Reproducir" (ver src/lib/video.ts).
+interface Props {
+  id?: string;
+  poster: { src: string; width: number; height: number; alt: string };
+  video: string;
+  label: string;
+  texto: string;
+}
+const { id, poster, video, label, texto } = Astro.props;
+---
+<div class="film" id={id} data-video-film data-poster={poster.src} data-label={label}>
+  <figure><img src={poster.src} width={poster.width} height={poster.height} alt={poster.alt} loading="lazy" decoding="async"></figure>
+  <a class="film-play" href={video} data-video-play>{texto} <span aria-hidden="true">▶</span></a>
+</div>
+<script>
+  import { initVideo } from '../lib/video';
+  initVideo();
+</script>

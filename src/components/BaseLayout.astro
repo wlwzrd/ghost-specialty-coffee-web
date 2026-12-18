@@ -1,0 +1,36 @@
+---
+// Estructura común de cada página: <head>, estilos globales y el enlace para saltar al contenido.
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { sitio } from '../data/sitio';
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  canonica?: boolean;
+  saltar?: boolean;
+}
+const { titulo, descripcion, canonica = false, saltar = false } = Astro.props;
+// Sin "index.html" ni ".html" al final: la canónica de la portada es https://www.ghostcoffee.com.co/
+const url = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site).href;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  {canonica && <link rel="canonical" href={url}>}
+  {descripcion && <meta name="description" content={descripcion}>}
+  <meta name="theme-color" content={sitio.colorTema}>
+  <title>{titulo}</title>
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ghost">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="/images/ghost-logo-dark.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/images/icon-192.png">
+</head>
+<body>
+  {saltar && <a class="skip" href="#contenido">Ir al contenido</a>}
+  <slot />
+</body>
+</html>

@@ -1,0 +1,9 @@
+---
+import Button from '../components/Button.astro';
+import { cafe } from '../data/copys';
+import { sitio } from '../data/sitio';
+---
+<section class="wrap section" id="cafe" aria-labelledby="coffee-title"><div class="section-head">
+  <div><span class="overline">{cafe.overline}</span><h2 id="coffee-title" set:html={cafe.titulo} /></div>
+  <p>{cafe.texto} <Button href={sitio.carta} variant="arrow">Explorar la carta</Button></p>
+</div></section>
