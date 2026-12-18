@@ -29,8 +29,8 @@ AWS presentó en re:Invent 2026 un "nuevo AWS Amplify" (Gen 3, con `amplify.json
 
 | Archivo | Para qué |
 | --- | --- |
-| `amplify.yml` | Build: corre `node check.mjs` y publica `public/`. |
-| `customHttp.yml` | Encabezados: CSP, `nosniff`, HSTS y caché de `/cafe-assets/`. Amplify lo lee solo. |
+| `amplify.yml` | Build: instala Node 22, corre `npm ci` y `npm test` (construye con Astro y prueba) y publica `dist/`. |
+| `customHttp.yml` | Encabezados: CSP, `nosniff`, HSTS y caché de `/images/` y `/_astro/`. Amplify lo lee solo. |
 | `amplify-redirects.json` | Redirecciones (`/carta` → QueRestó, etc.) y la página 404. Amplify Hosting no las lee del repo: se pegan una vez en la consola (paso 3). |
 
 ## 1. Crear la app (una vez)
@@ -90,7 +90,7 @@ Guía de AWS: [GoDaddy y Amplify](https://docs.aws.amazon.com/amplify/latest/use
 
 ## 5. Buscadores
 
-La web se lanzó el 18 de diciembre de 2026: ya no tiene `noindex`. `public/robots.txt` permite todo y apunta a `public/sitemap.xml`, e `index.html` declara `https://www.ghostcoffee.com.co/` como dirección canónica.
+La web se lanzó el 18 de diciembre de 2026: ya no tiene `noindex`. `public/robots.txt` permite todo y apunta a `public/sitemap.xml`, y la portada declara `https://www.ghostcoffee.com.co/` como dirección canónica.
 
 `dev.ghostcoffee.com.co` no aparece en buscadores porque pide contraseña: no le quites la protección de **Access control**.
 

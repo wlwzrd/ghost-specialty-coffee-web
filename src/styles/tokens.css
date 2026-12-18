@@ -1,0 +1,12 @@
+/* Tokens de diseño: colores y tipografías de la marca. */
+:root{
+  color-scheme:light;
+  --paper:#f7f3ea;
+  --ink:#211b17;
+  --muted:#655950;
+  --rule:#d7cbbd;
+  --rust:#944332;
+  --dark:#27201a;
+  --display:Georgia,"Times New Roman",serif;
+  --sans:system-ui,sans-serif;
+}

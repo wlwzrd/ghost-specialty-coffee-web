@@ -11,7 +11,12 @@ customHeaders:
         value: 'nosniff'
       - key: 'Strict-Transport-Security'
         value: 'max-age=31536000'
-  - pattern: '/cafe-assets/**'
+  - pattern: '/images/**'
     headers:
       - key: 'Cache-Control'
         value: 'public, max-age=3600'
+  # Astro pone un hash en el nombre de los CSS y JS de /_astro/: si cambian, cambia el nombre.
+  - pattern: '/_astro/**'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=31536000, immutable'

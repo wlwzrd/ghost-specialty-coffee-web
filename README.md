@@ -1,23 +1,43 @@
 # Ghost Specialty Coffee · Web
 
-Web pública de Ghost Specialty Coffee & Brew Bar (El Peñón, Cali). Es un sitio estático: HTML, CSS y JavaScript sin framework ni dependencias, publicado en AWS Amplify Hosting con el dominio ghostcoffee.com.co.
-
-Parte de la carpeta `firebase-migration/native-pilot/hosting/` del repo `ghost-coffe-web` (rama `firebase/full-migration`), sin el sistema de desayunos del hotel, sin funciones y sin la API del piloto.
+Web pública de Ghost Specialty Coffee & Brew Bar (El Peñón, Cali). Está hecha con [Astro](https://astro.build): se escribe en componentes y sale como HTML estático, sin JavaScript extra salvo el reproductor del video. Se publica en AWS Amplify Hosting con el dominio ghostcoffee.com.co.
 
 ## Estructura
 
-- `public/index.html`: portada con Café, Repostería, Cocina y Visítanos.
-- `public/404.html`: página de no encontrado.
-- `public/cafe-assets/`: estilos, el script del video y las fotos, el video y los iconos.
-- `amplify.yml`: build de Amplify (comprueba los enlaces y publica `public/`).
-- `customHttp.yml`: encabezados de seguridad (CSP) y caché.
-- `amplify-redirects.json`: redirecciones (`/carta` va a la carta de QueRestó) y la página 404, para pegar en la consola de Amplify.
+```
+├── public/              # se copia tal cual a la web
+│   ├── images/          # fotos, video, logo e iconos
+│   ├── favicon.ico
+│   ├── robots.txt
+│   └── sitemap.xml
+├── src/
+│   ├── sections/        # Hero, Barra, Cafe, Reposteria, Cocina, Visitanos
+│   ├── components/      # BaseLayout, Navbar, Footer, Button, VideoFilm
+│   ├── data/            # textos (copys.ts), repostería (productos.ts), enlaces y dirección (sitio.ts)
+│   ├── styles/          # tokens.css (colores y fuentes) y global.css
+│   ├── lib/             # video.ts (carga el video solo al pulsar Reproducir)
+│   └── pages/           # index.astro y 404.astro; cada archivo es una página
+├── tests/               # pruebas sobre la web construida (enlaces y CSP)
+├── amplify.yml          # build de Amplify: npm ci, npm test y publica dist/
+├── customHttp.yml       # encabezados de seguridad (CSP) y caché
+├── amplify-redirects.json  # redirecciones y 404, para pegar en la consola de Amplify
+├── .env.example
+└── package.json
+```
+
+Para cambiar un texto, edita `src/data/copys.ts`. Para agregar un postre, sube la foto a `public/images/` y añade una línea en `src/data/productos.ts`. La dirección, la carta y el Instagram están en `src/data/sitio.ts`.
+
+La CSP solo permite estilos y scripts de la propia web, así que no se pueden poner `<script>` ni `style=""` en línea; `npm test` falla si aparece alguno.
 
 ## Trabajar en local
 
+Necesita Node 22.
+
 ```sh
-node check.mjs                 # verifica que existan los archivos enlazados
-npx serve public               # sirve la web en http://localhost:3000 (sin encabezados ni redirecciones)
+npm install
+npm run dev        # http://localhost:4321 con recarga automática
+npm test           # construye en dist/ y corre las pruebas
+npm run preview    # sirve dist/ (sin encabezados ni redirecciones de Amplify)
 ```
 
 ## Publicar

@@ -3,5 +3,6 @@
   { "source": "/carta", "target": "https://queresto.com/ghostspecialitycoffee/", "status": "302", "condition": null },
   { "source": "/cafes", "target": "/#cafe", "status": "302", "condition": null },
   { "source": "/visitanos", "target": "/#visitanos", "status": "302", "condition": null },
+  { "source": "/cafe-assets/<*>", "target": "/images/<*>", "status": "301", "condition": null },
   { "source": "/<*>", "target": "/404.html", "status": "404-200", "condition": null }
 ]
