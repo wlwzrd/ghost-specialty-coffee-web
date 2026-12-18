@@ -30,8 +30,8 @@ import '../styles/historia.css';
               <span class="overline">{c.numero} · {c.etapa}</span>
               <h3 set:html={c.titulo} />
               <p>{c.texto}</p>
-              {c.id === 'preparacion' && (
-                <div class="actions"><Button href={sitio.carta}>Ver carta</Button><Button href="#visitanos" variant="arrow" icon="↓">Visítanos</Button></div>
+              {c.final && (
+                <div class="actions"><Button href={sitio.mapa}>Cómo llegar</Button><Button href={sitio.carta} variant="arrow">Ver carta</Button></div>
               )}
             </div>
           </li>

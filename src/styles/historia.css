@@ -30,7 +30,7 @@
 /* Escena con scroll. */
 .historia--motion .historia-escena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .historia--motion .historia-capitulos,.historia--motion .capitulo,.historia--motion .capitulo-media{position:absolute;inset:0}
-.historia--motion .capitulo{visibility:hidden}
+.historia--motion .capitulo{visibility:hidden;isolation:isolate}
 .historia--motion .capitulo:first-child{visibility:visible}
 .historia--motion .capitulo-media{display:grid}
 .historia--motion .capitulo-clip.con-video img{display:none}
