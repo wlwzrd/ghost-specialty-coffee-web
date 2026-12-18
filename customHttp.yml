@@ -1,0 +1,20 @@
+# Encabezados HTTP de AWS Amplify Hosting (antes estaban en firebase.json).
+# Este archivo en la raíz del repo manda sobre lo que se ponga en la consola.
+customHeaders:
+  - pattern: '**'
+    headers:
+      # Quitar esta línea (y el meta robots de index.html) el día del lanzamiento.
+      - key: 'X-Robots-Tag'
+        value: 'noindex, nofollow'
+      - key: 'Content-Security-Policy'
+        value: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+      - key: 'Referrer-Policy'
+        value: 'strict-origin-when-cross-origin'
+      - key: 'X-Content-Type-Options'
+        value: 'nosniff'
+      - key: 'Strict-Transport-Security'
+        value: 'max-age=31536000'
+  - pattern: '/cafe-assets/**'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=3600'

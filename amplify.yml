@@ -1,0 +1,14 @@
+# Build de AWS Amplify Hosting. La web es estática: no hay que compilar nada,
+# solo comprobar que existan los archivos enlazados y publicar la carpeta public/.
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - node check.mjs
+  artifacts:
+    baseDirectory: public
+    files:
+      - '**/*'
+  cache:
+    paths: []
