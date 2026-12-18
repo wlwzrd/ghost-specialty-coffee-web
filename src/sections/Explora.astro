@@ -11,6 +11,7 @@ import { explora } from '../data/copys';
         <img src={t.imagen.src} width={t.imagen.width} height={t.imagen.height} alt={t.imagen.alt} loading="lazy" decoding="async">
         <span class="explora-titulo">{t.titulo} <span aria-hidden="true">→</span></span>
         <span class="explora-texto">{t.texto}</span>
+        {t.ilustrativa && <span class="nota-ilustrativa">Recreación ilustrativa</span>}
       </a></li>
     ))}
   </ul>
