@@ -1,8 +1,19 @@
 ---
+// Barra de navegación fija arriba. En la portada (sobre="video") va transparente sobre el recorrido
+// y se vuelve sólida al terminarlo (src/lib/navbar.ts).
 import { sitio, navegacion } from '../data/sitio';
+interface Props { sobre?: 'video' }
+const { sobre } = Astro.props;
+const actual = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
 ---
-<header class="wrap mast">
-  <a href="/" class="brand"><img src="/images/ghost-logo-dark.svg" width="52" height="52" alt="Ghost Specialty Coffee"><span>Specialty Coffee <small>&amp; Brew Bar</small></span></a>
-  <nav aria-label="Navegación de la cafetería">{navegacion.map(item => <a href={item.href}>{item.texto}</a>)}</nav>
-  <a class="menu-link" href={sitio.carta}>Ver carta</a>
+<header class:list={['mast-barra', { 'mast-barra--video': sobre === 'video' }]} data-mast>
+  <div class="wrap mast">
+    <a href="/" class="brand"><img src="/images/ghost-logo-dark.svg" width="52" height="52" alt="Ghost Specialty Coffee"><span>Specialty Coffee <small>&amp; Brew Bar</small></span></a>
+    <nav aria-label="Navegación de la cafetería">{navegacion.map(item => <a href={item.href} aria-current={item.href === actual ? 'page' : undefined}>{item.texto}</a>)}</nav>
+    <a class="menu-link" href={sitio.carta} aria-current={actual === sitio.carta ? 'page' : undefined}>Ver carta</a>
+  </div>
 </header>
+{sobre === 'video' && <script>
+  import { initNavbar } from '../lib/navbar';
+  initNavbar();
+</script>}

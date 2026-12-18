@@ -1,0 +1,11 @@
+---
+import Pagina from '../components/Pagina.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import Cocina from '../sections/Cocina.astro';
+import { paginas } from '../data/copys';
+const p = paginas.cocina;
+---
+<Pagina titulo="Cocina" descripcion={p.descripcion}>
+  <CabeceraPagina overline={p.overline} titulo={p.titulo} texto={p.texto} />
+  <Cocina />
+</Pagina>

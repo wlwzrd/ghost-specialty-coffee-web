@@ -1,16 +1,12 @@
-/* Página de la carta (src/pages/carta.astro). */
-.carta-cabecera{background:var(--dark);color:var(--paper);padding-block:clamp(48px,9vw,110px) clamp(28px,5vw,48px)}
-.carta-cabecera .overline,.carta-cabecera em{color:#e6aa8d}
-.carta-cabecera h1{font-family:var(--display);font-weight:400;letter-spacing:-.055em;line-height:.95;font-size:clamp(52px,8vw,112px)}
-.carta-cabecera p{margin-top:20px;max-width:32rem;color:#e9e0d4}
+/* Página de la carta (src/pages/carta.astro) y listas de productos (CartaCategoria.astro). */
 .carta-indice{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
 .carta-indice a{text-decoration:none;border:1px solid rgba(247,243,234,.35);border-radius:999px;padding:8px 16px;font-size:.86rem;font-weight:650}
 .carta-indice a:hover{background:var(--paper);color:var(--ink)}
 .carta-temporada{margin-top:clamp(36px,6vw,64px);padding:clamp(22px,4vw,36px);border:1px solid var(--rule);border-left:4px solid var(--rust);border-radius:4px;background:#fbf8f2}
 .carta-temporada h2{font-size:clamp(28px,3.4vw,42px)}
 .carta-temporada p{color:var(--muted);margin-top:10px;max-width:40rem}
-.carta-categoria{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:clamp(24px,5vw,80px);padding-block:clamp(40px,7vw,80px);border-bottom:1px solid var(--rule);scroll-margin-top:20px}
-.carta-categoria-cabeza{align-self:start;position:sticky;top:24px}
+.carta-categoria{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:clamp(24px,5vw,80px);padding-block:clamp(40px,7vw,80px);border-bottom:1px solid var(--rule);scroll-margin-top:90px}
+.carta-categoria-cabeza{align-self:start;position:sticky;top:96px}
 .carta-numero{display:block;font-family:var(--display);color:var(--rust);font-size:1.1rem;margin-bottom:8px}
 .carta-categoria h2{font-size:clamp(34px,4.4vw,58px)}
 .carta-categoria figure{margin-top:22px}

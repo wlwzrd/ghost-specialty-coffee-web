@@ -1,0 +1,29 @@
+---
+import Pagina from '../components/Pagina.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import Button from '../components/Button.astro';
+import { paginas } from '../data/copys';
+import { sitio } from '../data/sitio';
+const p = paginas.visitanos;
+const { lat, lon } = sitio.coordenadas;
+const d = 0.004;
+const mapa = `https://www.openstreetmap.org/export/embed.html?bbox=${lon - d}%2C${lat - d / 1.6}%2C${lon + d}%2C${lat + d / 1.6}&layer=mapnik&marker=${lat}%2C${lon}`;
+const mapaGrande = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon}`;
+---
+<Pagina titulo="Visítanos" descripcion={p.descripcion}>
+  <CabeceraPagina overline={p.overline} titulo={p.titulo} texto={p.texto} />
+  <section class="wrap section visita" aria-label="Dirección, horario y mapa">
+    <div class="visita-datos">
+      <h2>Dirección</h2>
+      <p set:html={sitio.direccion.join('<br>')} />
+      <h2>Horario</h2>
+      <ul>{sitio.horario.map(h => <li><strong>{h.dias}</strong><br>{h.horas}</li>)}</ul>
+      <div class="actions"><Button href={sitio.mapa}>Cómo llegar</Button><Button href={sitio.carta} variant="arrow" icon="">Ver carta</Button></div>
+    </div>
+    <div class="visita-mapa">
+      <iframe src={mapa} title="Mapa de la ubicación de Ghost en El Peñón, Cali" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      <a class="arrow" href={mapaGrande}>Ver mapa más grande <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <figure class="wrap visita-foto"><img src="/motion/afuera-fin.webp" width="1280" height="720" alt="La entrada de Ghost cubierta de plantas, con las montañas de Cali al fondo" loading="lazy" decoding="async"></figure>
+</Pagina>

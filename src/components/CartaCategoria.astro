@@ -1,0 +1,25 @@
+---
+// Una categoría de la carta: número, nombre, foto opcional y la lista de productos con descripción y precio.
+import type { Categoria } from '../data/carta';
+import { precio } from '../data/carta';
+interface Props { categoria: Categoria; numero: number }
+const { categoria: c, numero } = Astro.props;
+---
+<section class:list={['carta-categoria', { 'carta-categoria--imagen': c.imagen }]} id={c.id} aria-labelledby={`${c.id}-title`}>
+  <div class="carta-categoria-cabeza">
+    <span class="carta-numero">{String(numero).padStart(2, '0')}</span>
+    <h2 id={`${c.id}-title`}>{c.nombre}</h2>
+    {c.imagen && <figure><img src={c.imagen.src} width={c.imagen.width} height={c.imagen.height} alt={c.imagen.alt} loading="lazy" decoding="async"></figure>}
+  </div>
+  <div>
+    <ul class="carta-lista">
+      {c.productos.map(p => (
+        <li>
+          <div class="carta-linea"><h3>{p.nombre}</h3>{p.precio !== undefined && <><span class="carta-puntos" aria-hidden="true"></span><span class="carta-precio">{precio(p.precio)}</span></>}</div>
+          {p.descripcion && <p>{p.descripcion}</p>}
+        </li>
+      ))}
+    </ul>
+    {c.nota && <p class="carta-nota">{c.nota}</p>}
+  </div>
+</section>

@@ -1,4 +1,32 @@
 ---
-import { sitio } from '../data/sitio';
+// Pie de página completo: dirección, horario, páginas y redes.
+import { sitio, navegacion } from '../data/sitio';
 ---
-<footer class="wrap footer"><span>{sitio.nombre}</span><a href={sitio.instagram}>Instagram <span aria-hidden="true">↗</span></a></footer>
+<footer class="pie">
+  <div class="wrap pie-grid">
+    <div>
+      <img src="/images/ghost-logo-dark.svg" width="44" height="44" alt="" class="pie-logo">
+      <p class="pie-nombre">{sitio.nombre}</p>
+      <p>{sitio.direccion.join(', ')}</p>
+      <a class="arrow" href={sitio.mapa}>Cómo llegar <span aria-hidden="true">↗</span></a>
+    </div>
+    <div>
+      <p class="pie-titulo">Horario</p>
+      <ul>{sitio.horario.map(h => <li>{h.dias}<br><span>{h.horas}</span></li>)}</ul>
+    </div>
+    <nav aria-label="Páginas">
+      <p class="pie-titulo">Páginas</p>
+      <ul>{navegacion.map(item => <li><a href={item.href}>{item.texto}</a></li>)}<li><a href={sitio.carta}>Carta</a></li></ul>
+    </nav>
+    <div>
+      <p class="pie-titulo">Síguenos</p>
+      <ul><li><a href={sitio.instagram}>Instagram <span aria-hidden="true">↗</span></a></li><li><a href={sitio.pedidos}>Pedir en QueRestó <span aria-hidden="true">↗</span></a></li></ul>
+    </div>
+  </div>
+  <p class="wrap pie-legal">© {new Date().getFullYear()} {sitio.nombre} · Cali, Colombia</p>
+</footer>
+<nav class="barra-movil" aria-label="Accesos rápidos">
+  <a href={sitio.carta}>Carta</a>
+  <a href={sitio.mapa}>Cómo llegar</a>
+  <a href={sitio.instagram}>Instagram</a>
+</nav>

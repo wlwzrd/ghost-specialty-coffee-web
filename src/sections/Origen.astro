@@ -1,0 +1,12 @@
+---
+// Ficha del café de origen (src/data/origen.ts).
+import { origen } from '../data/origen';
+---
+<section class="wrap section origen" id="origen" aria-labelledby="origen-title">
+  <figure><img src={origen.imagen.src} width={origen.imagen.width} height={origen.imagen.height} alt={origen.imagen.alt} loading="lazy" decoding="async"></figure>
+  <div>
+    <span class="overline">NUESTRO ORIGEN</span>
+    <h2 id="origen-title">{origen.nombre}</h2>
+    <dl>{origen.datos.map(d => <div><dt>{d.etiqueta}</dt><dd>{d.valor}</dd></div>)}</dl>
+  </div>
+</section>

@@ -37,11 +37,32 @@ test('no hay scripts ni estilos en línea (la CSP de customHttp.yml los bloquear
   }
 });
 
-test('la portada tiene canónica, descripción y las secciones', () => {
+test('la portada tiene canónica, descripción, el recorrido y las tarjetas a las páginas', () => {
   const html = leer(join(dist, 'index.html'));
   assert.match(html, /<link rel="canonical" href="https:\/\/www\.ghostcoffee\.com\.co\/">/);
   assert.match(html, /<meta name="description" content="[^"]+">/);
-  for (const id of ['historia', 'barra', 'cafe', 'reposteria', 'cocina', 'visitanos']) assert.match(html, new RegExp(`id="${id}"`), `falta #${id}`);
+  assert.match(html, /id="historia"/);
+  for (const pagina of ['cafe', 'reposteria', 'cocina', 'visitanos']) assert.match(html, new RegExp(`href="/${pagina}"`), `falta el enlace a /${pagina}`);
+});
+
+test('cada página interna existe, tiene su canónica, un solo h1 y la barra y el pie', () => {
+  for (const pagina of ['cafe', 'reposteria', 'cocina', 'visitanos', 'carta']) {
+    const html = leer(join(dist, `${pagina}.html`));
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://www\\.ghostcoffee\\.com\\.co/${pagina}">`), `${pagina}: canónica`);
+    assert.equal(html.match(/<h1[\s>]/g)?.length, 1, `${pagina}: debe tener un h1`);
+    assert.match(html, /class="mast-barra"/, `${pagina}: barra`);
+    assert.match(html, /class="pie"/, `${pagina}: pie`);
+    assert.match(html, new RegExp(`href="/${pagina}" aria-current="page"`), `${pagina}: enlace activo`);
+  }
+});
+
+test('Amplify sirve cada página sin .html y la CSP permite el mapa', () => {
+  const reglas = JSON.parse(readFileSync(new URL('../amplify-redirects.json', import.meta.url), 'utf8'));
+  for (const pagina of ['cafe', 'reposteria', 'cocina', 'visitanos', 'carta']) {
+    assert.ok(reglas.some(r => r.source === `/${pagina}` && r.target === `/${pagina}.html` && r.status === '200'), `falta la regla de /${pagina}`);
+  }
+  assert.match(leer(join(dist, 'visitanos.html')), /<iframe src="https:\/\/www\.openstreetmap\.org\/export\/embed\.html/);
+  assert.match(readFileSync(new URL('../customHttp.yml', import.meta.url), 'utf8'), /frame-src https:\/\/www\.openstreetmap\.org/);
 });
 
 test('la 404 no se indexa como canónica', () => {

@@ -45,10 +45,11 @@
 .historia-pasos li.activo::after{background:#e6aa8d;border-color:#e6aa8d;transform:scale(1.3)}
 @media (max-width:760px){
   .historia--motion .capitulo-media--doble{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
-  .historia--motion .historia-pasos{top:18px;right:4vw;transform:none;flex-direction:row;gap:7px}
+  .historia--motion .historia-pasos{top:118px;right:4vw;transform:none;flex-direction:row;gap:7px}
   .historia--motion .historia-pasos li{font-size:0;gap:0}
-  .historia--motion .capitulo-texto{bottom:28px}
-  /* La barra de navegación ocupa la parte de arriba al cargar: el texto sube para quedar a la vista. */
-  .historia--motion .historia-portada{padding-bottom:140px}
+  /* Abajo queda la barra de accesos rápidos del celular. */
+  .historia--motion .capitulo-texto{bottom:84px}
+  .historia--motion .historia-portada{padding-bottom:96px}
   .historia--motion .historia-portada p{font-size:.95rem}
 }
+.historia:not(.historia--motion) .historia-portada{padding-top:calc(clamp(48px,9vw,110px) + 90px)}
