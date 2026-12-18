@@ -40,9 +40,20 @@ test('la portada tiene canónica, descripción y las secciones', () => {
   const html = leer(join(dist, 'index.html'));
   assert.match(html, /<link rel="canonical" href="https:\/\/www\.ghostcoffee\.com\.co\/">/);
   assert.match(html, /<meta name="description" content="[^"]+">/);
-  for (const id of ['barra', 'cafe', 'reposteria', 'cocina', 'visitanos']) assert.match(html, new RegExp(`id="${id}"`), `falta #${id}`);
+  for (const id of ['historia', 'barra', 'cafe', 'reposteria', 'cocina', 'visitanos']) assert.match(html, new RegExp(`id="${id}"`), `falta #${id}`);
 });
 
 test('la 404 no se indexa como canónica', () => {
   assert.doesNotMatch(leer(join(dist, '404.html')), /rel="canonical"/);
+});
+
+test('el recorrido "Del grano a la taza" tiene sus clips en los dos cortes', () => {
+  const html = leer(join(dist, 'index.html'));
+  const clips = [...html.matchAll(/data-clip="([a-z]+)"/g)].map(m => m[1]);
+  assert.deepEqual(clips, ['siembra', 'cosecha', 'seleccion', 'tueste', 'molida', 'filtrado', 'capuchino']);
+  for (const clip of clips) {
+    for (const archivo of [`${clip}.mp4`, `${clip}-movil.mp4`, `${clip}-inicio.webp`, `${clip}-fin.webp`]) {
+      assert.ok(existsSync(join(dist, 'motion', archivo)), `falta motion/${archivo}`);
+    }
+  }
 });

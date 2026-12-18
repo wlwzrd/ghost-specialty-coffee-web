@@ -1,0 +1,53 @@
+// Recorrido "Del grano a la taza": un capítulo por etapa del café.
+// Cada clip vive en public/motion/ en dos cortes: <clip>.mp4 (16:9, escritorio) y <clip>-movil.mp4 (3:4, celular),
+// con su primer cuadro (-inicio.webp) y su último cuadro (-fin.webp). El último capítulo tiene dos clips lado a lado.
+export const historiaIntro = {
+  overline: 'DEL GRANO A LA TAZA',
+  titulo: 'Todo lo que pasa<br><em>antes de tu taza.</em>',
+  texto: 'Baja despacio y acompaña al café desde la montaña hasta la barra de Ghost.',
+};
+
+export interface Clip { nombre: string; etiqueta?: string; alt: string }
+export interface Capitulo { id: string; numero: string; etapa: string; titulo: string; texto: string; clips: Clip[] }
+
+export const capitulos: Capitulo[] = [
+  {
+    id: 'siembra', numero: '01', etapa: 'Siembra',
+    titulo: 'Todo empieza<br><em>en la tierra.</em>',
+    texto: 'En las montañas cafeteras de Colombia, entre plátano, guadua y neblina, crece el café que llega a tu taza.',
+    clips: [{ nombre: 'siembra', alt: 'Rama de café cargada de cerezas rojas en una finca de montaña' }],
+  },
+  {
+    id: 'cosecha', numero: '02', etapa: 'Cosecha',
+    titulo: 'A mano,<br><em>una a una.</em>',
+    texto: 'Solo se recogen las cerezas en su punto, maduras y rojas.',
+    clips: [{ nombre: 'cosecha', alt: 'Una cereza de café recién recogida en la palma de la mano, sobre un canasto lleno' }],
+  },
+  {
+    id: 'seleccion', numero: '03', etapa: 'Selección',
+    titulo: 'Solo lo mejor<br><em>sigue.</em>',
+    texto: 'En el beneficiadero las cerezas se separan y se despulpan, y el grano se seca al sol.',
+    clips: [{ nombre: 'seleccion', alt: 'Un grano de café verde secándose sobre una tabla de madera' }],
+  },
+  {
+    id: 'tueste', numero: '04', etapa: 'Tueste',
+    titulo: 'Aquí nace<br><em>el sabor.</em>',
+    texto: 'Con el calor, el grano verde cambia de color, cruje y despierta sus aromas.',
+    clips: [{ nombre: 'tueste', alt: 'Un grano de café recién tostado con un hilo de humo' }],
+  },
+  {
+    id: 'molida', numero: '05', etapa: 'Molida',
+    titulo: 'Molido<br><em>al momento.</em>',
+    texto: 'La molienda cambia según el método, para sacar lo mejor de cada preparación.',
+    clips: [{ nombre: 'molida', alt: 'Café recién molido en una taza dosificadora negra' }],
+  },
+  {
+    id: 'preparacion', numero: '06', etapa: 'Preparación',
+    titulo: 'Tu taza,<br><em>a tu manera.</em>',
+    texto: 'Un filtrado para descubrir el origen, o un capuchino con arte latte en la barra.',
+    clips: [
+      { nombre: 'filtrado', etiqueta: 'Filtrado', alt: 'Café filtrándose en una V60 de cerámica blanca' },
+      { nombre: 'capuchino', etiqueta: 'Capuchino', alt: 'Capuchino con arte latte en forma de tulipán' },
+    ],
+  },
+];

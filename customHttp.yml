@@ -15,6 +15,11 @@ customHeaders:
     headers:
       - key: 'Cache-Control'
         value: 'public, max-age=3600'
+  # Clips del recorrido "Del grano a la taza".
+  - pattern: '/motion/**'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=86400'
   # Astro pone un hash en el nombre de los CSS y JS de /_astro/: si cambian, cambia el nombre.
   - pattern: '/_astro/**'
     headers:
