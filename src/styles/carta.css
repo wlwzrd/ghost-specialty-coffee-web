@@ -1,26 +1,26 @@
 /* Página de la carta (src/pages/carta.astro) y listas de productos (CartaCategoria.astro). */
 .carta-indice{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
-.carta-indice a{text-decoration:none;border:1px solid rgba(247,243,234,.35);border-radius:999px;padding:8px 16px;font-size:.86rem;font-weight:650}
+.carta-indice a{text-decoration:none;border:1px solid rgba(247,245,240,.35);border-radius:999px;padding:8px 16px;font-size:.86rem;font-weight:650}
 .carta-indice a:hover{background:var(--paper);color:var(--ink)}
-.carta-temporada{margin-top:clamp(36px,6vw,64px);padding:clamp(22px,4vw,36px);border:1px solid var(--rule);border-left:4px solid var(--rust);border-radius:4px;background:#fbf8f2}
+.carta-temporada{margin-top:clamp(36px,6vw,64px);padding:clamp(22px,4vw,36px);border:1px solid var(--rule);border-left:4px solid var(--acento);border-radius:4px;background:#FFFFFF}
 .carta-temporada h2{font-size:clamp(28px,3.4vw,42px)}
 .carta-temporada p{color:var(--muted);margin-top:10px;max-width:40rem}
 .carta-categoria{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:clamp(24px,5vw,80px);padding-block:clamp(40px,7vw,80px);border-bottom:1px solid var(--rule);scroll-margin-top:90px}
 .carta-categoria-cabeza{align-self:start;position:sticky;top:96px}
-.carta-numero{display:block;font-family:var(--display);color:var(--rust);font-size:1.1rem;margin-bottom:8px}
+.carta-numero{display:block;font-family:var(--display);color:var(--acento);font-size:1.1rem;margin-bottom:8px}
 .carta-categoria h2{font-size:clamp(34px,4.4vw,58px)}
 .carta-categoria figure{margin-top:22px}
 .carta-categoria figure img{aspect-ratio:4/5;object-fit:cover;border-radius:4px;max-height:360px}
 .carta-lista{list-style:none;margin:0;padding:0;display:grid;gap:26px}
 .carta-linea{display:flex;align-items:baseline;gap:12px}
-.carta-lista h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,2vw,1.6rem);letter-spacing:-.02em}
+.carta-lista h3{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,2vw,1.6rem);letter-spacing:-.02em}
 .carta-puntos{flex:1;border-bottom:1px dotted var(--rule);transform:translateY(-5px)}
 .carta-precio{font-weight:700;font-variant-numeric:tabular-nums}
 .carta-lista p{color:var(--muted);margin-top:4px;max-width:34rem}
-.carta-nota{margin-top:28px;font-size:.92rem;color:var(--muted);font-style:italic}
+.carta-nota{margin-top:28px;font-size:.92rem;color:var(--muted)}
 .carta-pedir{padding-block:clamp(48px,8vw,96px);text-align:center}
 .carta-pedir h2{font-size:clamp(36px,5vw,64px)}
-.carta-pedir em{color:var(--rust)}
+.carta-pedir em{color:var(--acento)}
 .carta-pedir p{max-width:34rem;margin:18px auto 0;color:var(--muted)}
 .carta-pedir .actions{justify-content:center}
 @media (max-width:760px){

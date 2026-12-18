@@ -15,11 +15,11 @@ import '../styles/carta.css';
     </nav>
   </CabeceraPagina>
   <div class="wrap">
-    <aside class="carta-temporada" aria-labelledby="temporada-title">
+    {temporada && <aside class="carta-temporada" aria-labelledby="temporada-title">
       <span class="overline">De temporada</span>
       <h2 id="temporada-title">{temporada.nombre}</h2>
       <p>{temporada.descripcion}</p>
-    </aside>
+    </aside>}
     {categorias.map((c, n) => <CartaCategoria categoria={c} numero={n + 1} />)}
     <section class="carta-pedir" aria-labelledby="pedir-title">
       <h2 id="pedir-title">¿Lo quieres <em>para llevar?</em></h2>

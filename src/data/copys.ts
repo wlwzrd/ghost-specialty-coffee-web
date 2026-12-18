@@ -35,9 +35,9 @@ export const explora = {
   overline: 'EXPLORA GHOST',
   titulo: 'Sigue<br><em>el recorrido.</em>',
   tarjetas: [
-    { href: '/cafe', titulo: 'Café', texto: 'El origen y la barra', imagen: { src: '/motion/filtrado-fin.webp', width: 1280, height: 720, alt: 'Café filtrándose en una V60' } },
+    { href: '/cafe', titulo: 'Café', texto: 'El origen y la barra', imagen: { src: '/motion/filtrado-fin.webp', width: 1280, height: 720, alt: 'Café filtrándose en una V60' }, ilustrativa: true },
     { href: '/reposteria', titulo: 'Repostería', texto: 'Algo para acompañar', imagen: { src: '/images/vasca.webp', width: 467, height: 700, alt: 'Porción de tarta vasca' } },
     { href: '/cocina', titulo: 'Cocina', texto: 'De la barra a la mesa', imagen: { src: '/images/almuerzo.webp', width: 1536, height: 1024, alt: 'Almuerzo servido en Ghost' } },
-    { href: '/visitanos', titulo: 'Visítanos', texto: 'El Peñón, Cali', imagen: { src: '/motion/afuera-fin.webp', width: 1280, height: 720, alt: 'La entrada de Ghost cubierta de plantas' } },
+    { href: '/visitanos', titulo: 'Visítanos', texto: 'El Peñón, Cali', imagen: { src: '/motion/afuera-fin.webp', width: 1280, height: 720, alt: 'La entrada de Ghost cubierta de plantas' }, ilustrativa: true },
   ],
 };

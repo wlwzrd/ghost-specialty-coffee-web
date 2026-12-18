@@ -10,10 +10,10 @@ export const cartaIntro = {
   texto: 'Café de especialidad, bebidas frías, repostería y panadería. Pregunta en barra por el origen del día.',
 };
 
-export const temporada: Producto = {
-  nombre: 'Pumpkin spice capuchino',
-  descripcion: 'Espresso, leche vaporizada y una mezcla aromática de especias y calabaza, coronado con crema y un toque especiado.',
-};
+// Bebida de temporada. Se muestra solo si está disponible en la carta vigente (Manual de Marca v3:
+// validar disponibilidad). El Pumpkin spice capuchino figura como no disponible en QueRestó.
+// Para activarla: export const temporada: Producto | undefined = { nombre: '...', descripcion: '...' };
+export const temporada: Producto | undefined = undefined;
 
 export const categorias: Categoria[] = [
   {
