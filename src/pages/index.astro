@@ -2,7 +2,6 @@
 import BaseLayout from '../components/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import Hero from '../sections/Hero.astro';
 import Historia from '../sections/Historia.astro';
 import Barra from '../sections/Barra.astro';
 import Cafe from '../sections/Cafe.astro';
@@ -14,7 +13,6 @@ import { sitio } from '../data/sitio';
 <BaseLayout titulo={`${sitio.nombre} · Cali`} descripcion={sitio.descripcion} canonica saltar>
   <Navbar />
   <main id="contenido">
-    <Hero />
     <Historia />
     <Barra />
     <Cafe />

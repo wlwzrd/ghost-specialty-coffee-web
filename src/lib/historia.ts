@@ -68,15 +68,20 @@ export function initHistoria(): void {
   seccion.classList.add('historia--motion');
   pista.style.height = `${(capitulos.length * ALTO_CAPITULO + 1) * 100}vh`;
 
+  const portada = seccion.querySelector<HTMLElement>('[data-portada]');
   const textos = capitulos.map(c => c.querySelector<HTMLElement>('[data-capitulo-texto]'));
   const tl = gsap.timeline({ defaults: { ease: 'none' } });
+  // La portada se va con el primer tramo del scroll y deja entrar el texto de la Siembra.
+  if (portada) tl.to(portada, { autoAlpha: 0, y: -40, duration: 0.16, ease: 'power1.in' }, 0.04);
+  const listaPasos = seccion.querySelector<HTMLElement>('.historia-pasos');
+  if (listaPasos) tl.fromTo(listaPasos, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12 }, 0.12);
   capitulos.forEach((capitulo, i) => {
     if (i > 0) tl.fromTo(capitulo, { autoAlpha: 0 }, { autoAlpha: 1, duration: FUNDIDO }, i - FUNDIDO);
     const avance = { t: 0 };
     tl.to(avance, { t: 1, duration: 1, onUpdate: () => videos[i].forEach(v => mover(v, avance.t)) }, i);
     const texto = textos[i];
     if (!texto) return;
-    tl.fromTo(texto, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.15, ease: 'power2.out' }, i === 0 ? 0 : i + 0.04);
+    tl.fromTo(texto, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.15, ease: 'power2.out' }, i === 0 ? 0.22 : i + 0.04);
     if (i < capitulos.length - 1) tl.to(texto, { autoAlpha: 0, y: -20, duration: 0.12, ease: 'power2.in' }, i + 1 - FUNDIDO - 0.1);
   });
 

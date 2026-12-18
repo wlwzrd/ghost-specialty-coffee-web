@@ -1,26 +1,27 @@
 ---
-// Recorrido "Del grano a la taza". Sin JavaScript, o con "reducir movimiento", se ve como una lista de capítulos
+// Portada de la web y recorrido "Del grano a la taza". Sin JavaScript, o con "reducir movimiento", se ve como una lista de capítulos
 // con fotos fijas. src/lib/historia.ts lo convierte en una escena fija cuyos videos avanzan con el scroll.
 import Button from '../components/Button.astro';
-import { historiaIntro, capitulos } from '../data/historia';
+import { portada, capitulos } from '../data/historia';
 import { sitio } from '../data/sitio';
 import '../styles/historia.css';
 ---
 <section class="historia" id="historia" aria-labelledby="historia-title" data-historia>
-  <header class="wrap historia-intro">
-    <span class="overline">{historiaIntro.overline}</span>
-    <h2 id="historia-title" set:html={historiaIntro.titulo} />
-    <p>{historiaIntro.texto}</p>
-  </header>
   <div class="historia-pista" data-historia-pista>
     <div class="historia-escena">
+      <header class="historia-portada" data-portada>
+        <span class="overline">{portada.overline}</span>
+        <h1 id="historia-title" set:html={portada.titulo} />
+        <p>{portada.texto}</p>
+        <div class="actions"><Button href={sitio.carta}>Ver carta</Button><a class="historia-bajar" href="#historia-siembra">{portada.pista} <span aria-hidden="true">↓</span></a></div>
+      </header>
       <ol class="historia-capitulos">
-        {capitulos.map(c => (
+        {capitulos.map((c, n) => (
           <li class="capitulo" id={`historia-${c.id}`} data-capitulo>
             <div class:list={['capitulo-media', { 'capitulo-media--doble': c.clips.length > 1 }]}>
               {c.clips.map(clip => (
                 <figure class="capitulo-clip" data-clip={clip.nombre}>
-                  <img src={`/motion/${clip.nombre}-fin.webp`} width="1280" height="720" alt={clip.alt} loading="lazy" decoding="async">
+                  <img src={`/motion/${clip.nombre}-fin.webp`} width="1280" height="720" alt={clip.alt} loading={n === 0 ? 'eager' : 'lazy'} decoding="async">
                   {clip.etiqueta && <figcaption>{clip.etiqueta}</figcaption>}
                 </figure>
               ))}
