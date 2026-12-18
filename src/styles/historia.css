@@ -2,21 +2,21 @@
    Sin la clase .historia--motion se ve como lista de capítulos con fotos fijas;
    con ella (la pone src/lib/historia.ts) es una escena fija de pantalla completa que avanza con el scroll. */
 .historia{background:var(--dark);color:var(--paper)}
-.historia .overline,.historia em{color:#e6aa8d}
+.historia .overline,.historia em{color:var(--coral)}
 .historia-portada{width:min(1160px,92%);margin-inline:auto;padding-block:clamp(48px,9vw,110px) clamp(32px,6vw,64px)}
-.historia-portada h1{font-family:var(--display);font-weight:400;letter-spacing:-.055em;line-height:.95;font-size:clamp(56px,9vw,132px)}
-.historia-portada p{margin-top:22px;max-width:30rem;color:#e9e0d4;font-size:clamp(1rem,1.8vw,1.18rem)}
+.historia-portada h1{font-family:var(--display);font-weight:700;letter-spacing:-.04em;line-height:.95;font-size:clamp(56px,9vw,132px)}
+.historia-portada p{margin-top:22px;max-width:30rem;color:#ECEAE4;font-size:clamp(1rem,1.8vw,1.18rem)}
 .historia-portada .button{background:var(--paper);color:var(--ink)}
-.historia-portada .button:hover{background:#e6aa8d}
+.historia-portada .button:hover{background:var(--coral)}
 .historia-bajar{font-weight:680;text-underline-offset:4px}
-.historia h3{font-family:var(--display);font-weight:400;letter-spacing:-.05em;line-height:1;font-size:clamp(36px,5vw,68px);margin:0}
+.historia h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-height:1;font-size:clamp(36px,5vw,68px);margin:0}
 .historia-capitulos{list-style:none;margin:0;padding:0}
 .capitulo-media{position:relative}
 .capitulo-media--doble{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.capitulo-clip{position:relative;overflow:hidden;background:#120e0b}
+.capitulo-clip{position:relative;overflow:hidden;background:#000000}
 .capitulo-clip img,.capitulo-clip video{width:100%;height:100%;object-fit:cover}
-.capitulo-clip figcaption{position:absolute;top:16px;left:16px;z-index:1;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:750;background:rgba(18,14,11,.55);padding:6px 10px;border-radius:999px}
-.capitulo-texto p{max-width:26rem;margin-top:16px;color:#e9e0d4}
+.capitulo-clip figcaption{position:absolute;top:16px;left:16px;z-index:1;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:750;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:999px}
+.capitulo-texto p{max-width:26rem;margin-top:16px;color:#ECEAE4}
 .historia-pasos{display:none}
 
 /* Lista fija (sin JavaScript o con "reducir movimiento"). */
@@ -34,15 +34,15 @@
 .historia--motion .capitulo:first-child{visibility:visible}
 .historia--motion .capitulo-media{display:grid}
 .historia--motion .capitulo-clip.con-video img{display:none}
-.historia--motion .capitulo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(18,14,11,.82) 0%,rgba(18,14,11,.35) 34%,rgba(18,14,11,0) 60%)}
+.historia--motion .capitulo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 34%,rgba(0,0,0,0) 60%)}
 .historia--motion .capitulo-texto{position:absolute;z-index:1;left:max(4vw,calc((100vw - 1160px)/2));bottom:clamp(36px,9vh,96px);max-width:min(34rem,86vw);opacity:0}
 .historia--motion .capitulo-texto .actions .arrow{color:var(--paper)}
-.historia--motion .historia-portada{position:absolute;z-index:3;inset:0;width:auto;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(4vw,calc((100vw - 1160px)/2)) clamp(48px,12vh,120px);background:linear-gradient(to top,rgba(18,14,11,.85) 0%,rgba(18,14,11,.45) 45%,rgba(18,14,11,.1) 75%)}
+.historia--motion .historia-portada{position:absolute;z-index:3;inset:0;width:auto;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(4vw,calc((100vw - 1160px)/2)) clamp(48px,12vh,120px);background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.1) 75%)}
 .historia--motion .historia-pasos{display:flex;flex-direction:column;gap:12px;position:absolute;z-index:2;right:max(3vw,calc((100vw - 1160px)/2));top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-.historia-pasos li{display:flex;align-items:center;justify-content:flex-end;gap:10px;color:rgba(247,243,234,.45);transition:color .3s}
+.historia-pasos li{display:flex;align-items:center;justify-content:flex-end;gap:10px;color:rgba(247,245,240,.45);transition:color .3s}
 .historia-pasos li::after{content:"";width:8px;height:8px;border-radius:50%;border:1px solid currentColor;transition:background .3s,transform .3s}
 .historia-pasos li.activo{color:var(--paper)}
-.historia-pasos li.activo::after{background:#e6aa8d;border-color:#e6aa8d;transform:scale(1.3)}
+.historia-pasos li.activo::after{background:var(--coral);border-color:var(--coral);transform:scale(1.3)}
 @media (max-width:760px){
   .historia--motion .capitulo-media--doble{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
   .historia--motion .historia-pasos{top:118px;right:4vw;transform:none;flex-direction:row;gap:7px}
@@ -53,3 +53,4 @@
   .historia--motion .historia-portada p{font-size:.95rem}
 }
 .historia:not(.historia--motion) .historia-portada{padding-top:calc(clamp(48px,9vw,110px) + 90px)}
+.historia-portada .overline{color:var(--paper)}

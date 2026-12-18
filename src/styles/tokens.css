@@ -1,12 +1,19 @@
-/* Tokens de diseño: colores y tipografías de la marca. */
+/* Tokens de diseño según el Manual de Marca Ghost v3 (23 oct 2026).
+   Neutros: firma #000000, texto #111111, marfil digital #F7F5F0, blanco #FFFFFF.
+   Acentos: cobalto #3155D9 (texto blanco encima), coral #EF806F, lila #B6A1D8, cítrico #E5D04F (texto negro encima).
+   Tipografía: solo Arial Regular y Arial Bold. */
 :root{
   color-scheme:light;
-  --paper:#f7f3ea;
-  --ink:#211b17;
-  --muted:#655950;
-  --rule:#d7cbbd;
-  --rust:#944332;
-  --dark:#27201a;
-  --display:Georgia,"Times New Roman",serif;
-  --sans:system-ui,sans-serif;
+  --paper:#F7F5F0;
+  --white:#FFFFFF;
+  --ink:#111111;
+  --muted:#555555;
+  --rule:#D9D6CF;
+  --acento:#3155D9;
+  --coral:#EF806F;
+  --lila:#B6A1D8;
+  --citrico:#E5D04F;
+  --dark:#000000;
+  --display:Arial,Helvetica,sans-serif;
+  --sans:Arial,Helvetica,sans-serif;
 }

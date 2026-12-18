@@ -1,7 +1,7 @@
 // Datos generales del negocio: enlaces, dirección y redes. Cambia aquí y se actualiza en toda la web.
 export const sitio = {
-  nombre: 'Ghost Specialty Coffee & Brew Bar',
-  descripcion: 'Ghost Specialty Coffee & Brew Bar. Espresso, filtrados, repostería y cocina en El Peñón, Cali.',
+  nombre: 'Ghost Specialty Coffee',
+  descripcion: 'Ghost Specialty Coffee. Espresso, filtrados, repostería y cocina en El Peñón, Cali.',
   carta: '/carta',
   pedidos: 'https://queresto.com/ghostspecialitycoffee/',
   instagram: 'https://www.instagram.com/ghost_specialty_coffee/',
@@ -13,7 +13,7 @@ export const sitio = {
     { dias: 'Lunes a viernes', horas: '6:00 a. m. a 9:00 p. m.' },
     { dias: 'Sábados y domingos', horas: '6:00 a. m. a 10:00 p. m.' },
   ],
-  colorTema: '#f7f3ea',
+  colorTema: '#000000',
 };
 
 // Páginas del menú. Cada una vive en src/pages/ y Amplify la sirve sin .html (ver amplify-redirects.json).

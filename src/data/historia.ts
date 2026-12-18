@@ -22,13 +22,13 @@ export const capitulos: Capitulo[] = [
   {
     id: 'cosecha', numero: '02', etapa: 'Cosecha',
     titulo: 'A mano,<br><em>una a una.</em>',
-    texto: 'José Alirio recoge solo las cerezas en su punto, maduras y rojas.',
+    texto: 'En la finca de José Alirio se recogen las cerezas maduras.',
     clips: [{ nombre: 'cosecha', alt: 'Una cereza de café recién recogida en la palma de la mano, sobre un canasto lleno' }],
   },
   {
     id: 'seleccion', numero: '03', etapa: 'Selección',
     titulo: 'Solo lo mejor<br><em>sigue.</em>',
-    texto: 'Proceso lavado con fermentación: las cerezas se despulpan, el grano fermenta, se lava y se seca al sol.',
+    texto: 'Proceso lavado con fermentación: las cerezas se despulpan, el grano fermenta, se lava y se seca.',
     clips: [{ nombre: 'seleccion', alt: 'Un grano de café verde secándose sobre una tabla de madera' }],
   },
   {
