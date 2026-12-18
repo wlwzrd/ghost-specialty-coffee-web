@@ -1,6 +1,6 @@
 // Recorrido "Del grano a la taza": un capítulo por etapa del café.
 // Cada clip vive en public/motion/ en dos cortes: <clip>.mp4 (16:9, escritorio) y <clip>-movil.mp4 (3:4, celular),
-// con su primer cuadro (-inicio.webp) y su último cuadro (-fin.webp). El último capítulo tiene dos clips lado a lado.
+// con su primer cuadro (-inicio.webp) y su último cuadro (-fin.webp). La Preparación tiene dos clips lado a lado; el capítulo final lleva los botones de dirección y carta.
 // La portada es el primer cuadro del recorrido: el título de la web sobre la toma aérea de la finca.
 export const portada = {
   overline: 'EL PEÑÓN / CALI',
@@ -10,7 +10,7 @@ export const portada = {
 };
 
 export interface Clip { nombre: string; etiqueta?: string; alt: string }
-export interface Capitulo { id: string; numero: string; etapa: string; titulo: string; texto: string; clips: Clip[] }
+export interface Capitulo { id: string; numero: string; etapa: string; titulo: string; texto: string; clips: Clip[]; final?: boolean }
 
 export const capitulos: Capitulo[] = [
   {
@@ -51,5 +51,17 @@ export const capitulos: Capitulo[] = [
       { nombre: 'filtrado', etiqueta: 'Filtrado', alt: 'Café filtrándose en una V60 de cerámica blanca' },
       { nombre: 'capuchino', etiqueta: 'Capuchino', alt: 'Capuchino con arte latte en forma de tulipán' },
     ],
+  },
+  {
+    id: 'ghost', numero: '07', etapa: 'En Ghost',
+    titulo: 'Y llega<br><em>a tu mesa.</em>',
+    texto: 'Entre plantas, luz cálida y el ruido de la barra, en El Peñón.',
+    clips: [{ nombre: 'adentro', alt: 'El interior de Ghost, con mesas redondas de madera y un capuchino en primer plano' }],
+  },
+  {
+    id: 'visitanos', numero: '08', etapa: 'Visítanos', final: true,
+    titulo: 'Nos vemos<br><em>en Ghost.</em>',
+    texto: 'Cl. 1 Oe. #2-61, El Peñón, Cali.',
+    clips: [{ nombre: 'afuera', alt: 'La entrada de Ghost cubierta de plantas, vista desde arriba, con las montañas de Cali al fondo' }],
   },
 ];

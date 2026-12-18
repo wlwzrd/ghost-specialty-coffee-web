@@ -50,7 +50,7 @@ test('la 404 no se indexa como canónica', () => {
 test('el recorrido "Del grano a la taza" tiene sus clips en los dos cortes', () => {
   const html = leer(join(dist, 'index.html'));
   const clips = [...html.matchAll(/data-clip="([a-z]+)"/g)].map(m => m[1]);
-  assert.deepEqual(clips, ['siembra', 'cosecha', 'seleccion', 'tueste', 'molida', 'filtrado', 'capuchino']);
+  assert.deepEqual(clips, ['siembra', 'cosecha', 'seleccion', 'tueste', 'molida', 'filtrado', 'capuchino', 'adentro', 'afuera']);
   for (const clip of clips) {
     for (const archivo of [`${clip}.mp4`, `${clip}-movil.mp4`, `${clip}-inicio.webp`, `${clip}-fin.webp`]) {
       assert.ok(existsSync(join(dist, 'motion', archivo)), `falta motion/${archivo}`);
