@@ -1,10 +1,12 @@
 // Recorrido "Del grano a la taza": un capítulo por etapa del café.
 // Cada clip vive en public/motion/ en dos cortes: <clip>.mp4 (16:9, escritorio) y <clip>-movil.mp4 (3:4, celular),
 // con su primer cuadro (-inicio.webp) y su último cuadro (-fin.webp). El último capítulo tiene dos clips lado a lado.
-export const historiaIntro = {
-  overline: 'DEL GRANO A LA TAZA',
-  titulo: 'Todo lo que pasa<br><em>antes de tu taza.</em>',
-  texto: 'Baja despacio y acompaña al café desde la montaña hasta la barra de Ghost.',
+// La portada es el primer cuadro del recorrido: el título de la web sobre la toma aérea de la finca.
+export const portada = {
+  overline: 'EL PEÑÓN / CALI',
+  titulo: 'El café,<br>para <em>vivirlo.</em>',
+  texto: 'Espresso, filtrados y algo rico para acompañar. Baja despacio y acompaña al café desde la montaña hasta tu taza.',
+  pista: 'Del grano a la taza',
 };
 
 export interface Clip { nombre: string; etiqueta?: string; alt: string }

@@ -3,9 +3,12 @@
    con ella (la pone src/lib/historia.ts) es una escena fija de pantalla completa que avanza con el scroll. */
 .historia{background:var(--dark);color:var(--paper)}
 .historia .overline,.historia em{color:#e6aa8d}
-.historia-intro{padding-block:clamp(48px,9vw,110px) clamp(28px,5vw,56px);max-width:44rem;margin-inline:auto;text-align:center}
-.historia-intro h2{font-size:clamp(44px,7vw,92px)}
-.historia-intro p{margin-top:20px;color:#d8cdbf}
+.historia-portada{width:min(1160px,92%);margin-inline:auto;padding-block:clamp(48px,9vw,110px) clamp(32px,6vw,64px)}
+.historia-portada h1{font-family:var(--display);font-weight:400;letter-spacing:-.055em;line-height:.95;font-size:clamp(56px,9vw,132px)}
+.historia-portada p{margin-top:22px;max-width:30rem;color:#e9e0d4;font-size:clamp(1rem,1.8vw,1.18rem)}
+.historia-portada .button{background:var(--paper);color:var(--ink)}
+.historia-portada .button:hover{background:#e6aa8d}
+.historia-bajar{font-weight:680;text-underline-offset:4px}
 .historia h3{font-family:var(--display);font-weight:400;letter-spacing:-.05em;line-height:1;font-size:clamp(36px,5vw,68px);margin:0}
 .historia-capitulos{list-style:none;margin:0;padding:0}
 .capitulo-media{position:relative}
@@ -34,6 +37,7 @@
 .historia--motion .capitulo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(18,14,11,.82) 0%,rgba(18,14,11,.35) 34%,rgba(18,14,11,0) 60%)}
 .historia--motion .capitulo-texto{position:absolute;z-index:1;left:max(4vw,calc((100vw - 1160px)/2));bottom:clamp(36px,9vh,96px);max-width:min(34rem,86vw);opacity:0}
 .historia--motion .capitulo-texto .actions .arrow{color:var(--paper)}
+.historia--motion .historia-portada{position:absolute;z-index:3;inset:0;width:auto;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(4vw,calc((100vw - 1160px)/2)) clamp(48px,12vh,120px);background:linear-gradient(to top,rgba(18,14,11,.85) 0%,rgba(18,14,11,.45) 45%,rgba(18,14,11,.1) 75%)}
 .historia--motion .historia-pasos{display:flex;flex-direction:column;gap:12px;position:absolute;z-index:2;right:max(3vw,calc((100vw - 1160px)/2));top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
 .historia-pasos li{display:flex;align-items:center;justify-content:flex-end;gap:10px;color:rgba(247,243,234,.45);transition:color .3s}
 .historia-pasos li::after{content:"";width:8px;height:8px;border-radius:50%;border:1px solid currentColor;transition:background .3s,transform .3s}
@@ -44,4 +48,7 @@
   .historia--motion .historia-pasos{top:18px;right:4vw;transform:none;flex-direction:row;gap:7px}
   .historia--motion .historia-pasos li{font-size:0;gap:0}
   .historia--motion .capitulo-texto{bottom:28px}
+  /* La barra de navegación ocupa la parte de arriba al cargar: el texto sube para quedar a la vista. */
+  .historia--motion .historia-portada{padding-bottom:140px}
+  .historia--motion .historia-portada p{font-size:.95rem}
 }

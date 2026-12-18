@@ -1,12 +1,4 @@
 // Textos de cada sección de la portada. Los saltos de línea de los títulos van como <br> y el énfasis como <em>.
-export const hero = {
-  overline: 'EL PEÑÓN / CALI',
-  titulo: 'El café,<br>para <em>vivirlo.</em>',
-  texto: 'Espresso, filtrados y algo rico para acompañar. Tómate el tiempo de descubrir lo que hay detrás de cada taza.',
-  imagen: { src: '/images/espresso.webp', width: 720, height: 1080, alt: 'Una taza de espresso servida en Ghost' },
-  pie: ['01 / En la barra', 'Ghost · Cali'],
-};
-
 export const barra = {
   overline: 'DETRÁS DE LA BARRA',
   titulo: 'De cerca,<br><em>taza a taza.</em>',
