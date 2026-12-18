@@ -16,25 +16,25 @@ export const capitulos: Capitulo[] = [
   {
     id: 'siembra', numero: '01', etapa: 'Siembra',
     titulo: 'Todo empieza<br><em>en la tierra.</em>',
-    texto: 'En las montañas cafeteras de Colombia, entre plátano, guadua y neblina, crece el café que llega a tu taza.',
+    texto: 'Nuestro café es Reserva Real: lo cultiva José Alirio Ávila en la vereda El Porvenir, en Cajibío (Cauca), a 1.760 m s. n. m. Variedad Castillo.',
     clips: [{ nombre: 'siembra', alt: 'Rama de café cargada de cerezas rojas en una finca de montaña' }],
   },
   {
     id: 'cosecha', numero: '02', etapa: 'Cosecha',
     titulo: 'A mano,<br><em>una a una.</em>',
-    texto: 'Solo se recogen las cerezas en su punto, maduras y rojas.',
+    texto: 'José Alirio recoge solo las cerezas en su punto, maduras y rojas.',
     clips: [{ nombre: 'cosecha', alt: 'Una cereza de café recién recogida en la palma de la mano, sobre un canasto lleno' }],
   },
   {
     id: 'seleccion', numero: '03', etapa: 'Selección',
     titulo: 'Solo lo mejor<br><em>sigue.</em>',
-    texto: 'En el beneficiadero las cerezas se separan y se despulpan, y el grano se seca al sol.',
+    texto: 'Proceso lavado con fermentación: las cerezas se despulpan, el grano fermenta, se lava y se seca al sol.',
     clips: [{ nombre: 'seleccion', alt: 'Un grano de café verde secándose sobre una tabla de madera' }],
   },
   {
     id: 'tueste', numero: '04', etapa: 'Tueste',
     titulo: 'Aquí nace<br><em>el sabor.</em>',
-    texto: 'Con el calor, el grano verde cambia de color, cruje y despierta sus aromas.',
+    texto: 'Con el calor, el grano despierta su perfil: frutas deshidratadas y una acidez cítrica.',
     clips: [{ nombre: 'tueste', alt: 'Un grano de café recién tostado con un hilo de humo' }],
   },
   {
