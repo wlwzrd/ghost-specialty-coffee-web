@@ -20,7 +20,7 @@ Opcional: con las **Previews** de Amplify, cada PR hacia `develop` tiene además
 
 ## Por qué Amplify Hosting y no el nuevo AWS Amplify (Gen 3)
 
-AWS presentó en re:Invent 2026 un "nuevo AWS Amplify" (Gen 3, con `amplify.jsonc`). Su propia guía dice que **un sitio estático no puede poner encabezados propios** ni una página 404 propia, y que esos sitios se quedan en Amplify Hosting por ahora. Esta web necesita los dos: la política de seguridad (CSP), el `noindex` mientras no se lance y `404.html`. Por eso usamos Amplify Hosting.
+AWS presentó en re:Invent 2026 un "nuevo AWS Amplify" (Gen 3, con `amplify.jsonc`). Su propia guía dice que **un sitio estático no puede poner encabezados propios** ni una página 404 propia, y que esos sitios se quedan en Amplify Hosting por ahora. Esta web necesita los dos: la política de seguridad (CSP) y `404.html`. Por eso usamos Amplify Hosting.
 
 - [Comparación Gen 3 vs Amplify Hosting](https://docs.aws.amazon.com/amplify/latest/userguide/amplify-gen3-vs-amplify-hosting.html)
 - [Pasos de migración (límites de sitios estáticos)](https://docs.aws.amazon.com/amplify/latest/userguide/migrate-app.html)
@@ -30,7 +30,7 @@ AWS presentó en re:Invent 2026 un "nuevo AWS Amplify" (Gen 3, con `amplify.json
 | Archivo | Para qué |
 | --- | --- |
 | `amplify.yml` | Build: corre `node check.mjs` y publica `public/`. |
-| `customHttp.yml` | Encabezados: CSP, `noindex`, `nosniff`, HSTS y caché de `/cafe-assets/`. Amplify lo lee solo. |
+| `customHttp.yml` | Encabezados: CSP, `nosniff`, HSTS y caché de `/cafe-assets/`. Amplify lo lee solo. |
 | `amplify-redirects.json` | Redirecciones (`/carta` → QueRestó, etc.) y la página 404. Amplify Hosting no las lee del repo: se pegan una vez en la consola (paso 3). |
 
 ## 1. Crear la app (una vez)
@@ -47,7 +47,7 @@ AWS presentó en re:Invent 2026 un "nuevo AWS Amplify" (Gen 3, con `amplify.json
 En una terminal (o en las herramientas de desarrollo del navegador):
 
 ```sh
-curl -sI https://main.xxxxxx.amplifyapp.com/ | grep -iE 'content-security|x-robots|strict-transport'
+curl -sI https://main.xxxxxx.amplifyapp.com/ | grep -iE 'content-security|strict-transport'
 ```
 
 Deben salir las tres líneas.
@@ -88,12 +88,13 @@ Límite: el reenvío de GoDaddy de la raíz puede fallar con `https://ghostcoffe
 
 Guía de AWS: [GoDaddy y Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/to-add-a-custom-domain-managed-by-godaddy.html).
 
-## 5. El día del lanzamiento
+## 5. Buscadores
 
-Quita el `noindex` en los dos sitios con un PR hacia `develop`, y luego pásalo a `main` como cualquier cambio. `develop` sigue protegido con contraseña, así que los buscadores no lo ven:
+La web se lanzó el 18 de diciembre de 2026: ya no tiene `noindex`. `public/robots.txt` permite todo y apunta a `public/sitemap.xml`, e `index.html` declara `https://www.ghostcoffee.com.co/` como dirección canónica.
 
-- `public/index.html`: la línea `<meta name="robots" content="noindex,nofollow">`.
-- `customHttp.yml`: el encabezado `X-Robots-Tag`.
+`dev.ghostcoffee.com.co` no aparece en buscadores porque pide contraseña: no le quites la protección de **Access control**.
+
+Opcional: registra `https://www.ghostcoffee.com.co` en [Google Search Console](https://search.google.com/search-console) y envía el sitemap para que Google la encuentre antes.
 
 ## Costo aproximado
 

@@ -3,9 +3,6 @@
 customHeaders:
   - pattern: '**'
     headers:
-      # Quitar esta línea (y el meta robots de index.html) el día del lanzamiento.
-      - key: 'X-Robots-Tag'
-        value: 'noindex, nofollow'
       - key: 'Content-Security-Policy'
         value: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
       - key: 'Referrer-Policy'
