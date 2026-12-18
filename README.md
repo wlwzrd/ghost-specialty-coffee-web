@@ -10,7 +10,7 @@ Parte de la carpeta `firebase-migration/native-pilot/hosting/` del repo `ghost-c
 - `public/404.html`: página de no encontrado.
 - `public/cafe-assets/`: estilos, el script del video y las fotos, el video y los iconos.
 - `amplify.yml`: build de Amplify (comprueba los enlaces y publica `public/`).
-- `customHttp.yml`: encabezados de seguridad (CSP), `noindex` y caché.
+- `customHttp.yml`: encabezados de seguridad (CSP) y caché.
 - `amplify-redirects.json`: redirecciones (`/carta` va a la carta de QueRestó) y la página 404, para pegar en la consola de Amplify.
 
 ## Trabajar en local
@@ -24,4 +24,4 @@ npx serve public               # sirve la web en http://localhost:3000 (sin enca
 
 Se publica sola en AWS Amplify: `main` en ghostcoffee.com.co (producción) y `develop` en dev.ghostcoffee.com.co (pruebas, con contraseña). Los cambios nuevos van en una rama propia con PR hacia `develop`. Los pasos para crear la app, las redirecciones y el dominio de GoDaddy están en [PUBLICAR.md](PUBLICAR.md).
 
-La web todavía tiene `noindex` (en `index.html` y en `customHttp.yml`) para que no aparezca en buscadores. Quítalo cuando sea la web definitiva.
+La web está abierta a buscadores (`public/robots.txt` y `public/sitemap.xml`). El entorno `develop` no se indexa porque tiene contraseña.
