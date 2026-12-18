@@ -22,6 +22,6 @@ npx serve public               # sirve la web en http://localhost:3000 (sin enca
 
 ## Publicar
 
-Se publica sola en AWS Amplify: `master` en ghostcoffee.com.co (producción) y `develop` en dev.ghostcoffee.com.co (pruebas, con contraseña). Los cambios nuevos van en una rama propia con PR hacia `develop`. Los pasos para crear la app, las redirecciones y el dominio de GoDaddy están en [PUBLICAR.md](PUBLICAR.md).
+Se publica sola en AWS Amplify: `main` en ghostcoffee.com.co (producción) y `develop` en dev.ghostcoffee.com.co (pruebas, con contraseña). Los cambios nuevos van en una rama propia con PR hacia `develop`. Los pasos para crear la app, las redirecciones y el dominio de GoDaddy están en [PUBLICAR.md](PUBLICAR.md).
 
 La web todavía tiene `noindex` (en `index.html` y en `customHttp.yml`) para que no aparezca en buscadores. Quítalo cuando sea la web definitiva.
