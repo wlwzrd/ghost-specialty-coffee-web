@@ -20,7 +20,8 @@ test('todo archivo local enlazado existe', () => {
   for (const f of [...paginas, ...css]) {
     for (const m of leer(f).matchAll(/(?:src|href|poster|data-poster)="(\/[^"#?]*)"|url\(["']?(\/[^"')]+)/g)) {
       const ref = m[1] || m[2];
-      if (ref && ref !== '/' && !existsSync(join(dist, ref))) faltan.push(`${f.replace(dist, '')}: ${ref}`);
+      // /carta se sirve desde carta.html (regla de amplify-redirects.json).
+      if (ref && ref !== '/' && !existsSync(join(dist, ref)) && !existsSync(join(dist, `${ref}.html`))) faltan.push(`${f.replace(dist, '')}: ${ref}`);
     }
   }
   assert.deepEqual(faltan, []);
@@ -56,4 +57,11 @@ test('el recorrido "Del grano a la taza" tiene sus clips en los dos cortes', () 
       assert.ok(existsSync(join(dist, 'motion', archivo)), `falta motion/${archivo}`);
     }
   }
+});
+
+test('la carta tiene sus categorías y enlaza a QueRestó para pedir', () => {
+  const html = leer(join(dist, 'carta.html'));
+  for (const id of ['calientes', 'cafe-frio', 'frias', 'postres', 'panaderia']) assert.match(html, new RegExp(`id="${id}"`), `falta #${id}`);
+  assert.match(html, /href="https:\/\/queresto\.com\/ghostspecialitycoffee\/"/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/www\.ghostcoffee\.com\.co\/carta">/);
 });

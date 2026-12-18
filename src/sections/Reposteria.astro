@@ -9,5 +9,5 @@ import { sitio } from '../data/sitio';
   <div class="pastry-grid">
     {reposteria.map(p => <figure><img src={p.src} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async"><figcaption>{p.nombre}</figcaption></figure>)}
   </div>
-  <Button href={sitio.carta} variant="arrow">Consultar la carta</Button>
+  <Button href={sitio.carta} variant="arrow" icon="">Consultar la carta</Button>
 </section>

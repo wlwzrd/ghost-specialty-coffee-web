@@ -25,7 +25,7 @@ Web pública de Ghost Specialty Coffee & Brew Bar (El Peñón, Cali). Está hech
 └── package.json
 ```
 
-Para cambiar un texto, edita `src/data/copys.ts`. Para agregar un postre, sube la foto a `public/images/` y añade una línea en `src/data/productos.ts`. La dirección, la carta y el Instagram están en `src/data/sitio.ts`.
+Para cambiar un texto, edita `src/data/copys.ts`. Para agregar un postre, sube la foto a `public/images/` y añade una línea en `src/data/productos.ts`. La carta (productos, descripciones y precios) está en `src/data/carta.ts`. La dirección, el enlace de pedidos en QueRestó y el Instagram están en `src/data/sitio.ts`.
 
 La CSP solo permite estilos y scripts de la propia web, así que no se pueden poner `<script>` ni `style=""` en línea; `npm test` falla si aparece alguno.
 

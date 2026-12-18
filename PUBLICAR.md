@@ -31,7 +31,7 @@ AWS presentó en re:Invent 2026 un "nuevo AWS Amplify" (Gen 3, con `amplify.json
 | --- | --- |
 | `amplify.yml` | Build: instala Node 22, corre `npm ci` y `npm test` (construye con Astro y prueba) y publica `dist/`. |
 | `customHttp.yml` | Encabezados: CSP, `nosniff`, HSTS y caché de `/images/` y `/_astro/`. Amplify lo lee solo. |
-| `amplify-redirects.json` | Redirecciones (`/carta` → QueRestó, etc.) y la página 404. Amplify Hosting no las lee del repo: se pegan una vez en la consola (paso 3). |
+| `amplify-redirects.json` | Redirecciones (`/carta` → la página de la carta, etc.) y la página 404. Amplify Hosting no las lee del repo: se pegan una vez en la consola (paso 3). |
 
 ## 1. Crear la app (una vez)
 
