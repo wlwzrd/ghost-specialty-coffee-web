@@ -13,7 +13,7 @@ import '../styles/historia.css';
         <span class="overline">{portada.overline}</span>
         <h1 id="historia-title" set:html={portada.titulo} />
         <p>{portada.texto}</p>
-        <div class="actions"><Button href={sitio.carta}>Ver carta</Button><a class="historia-bajar" href="#historia-siembra">{portada.pista} <span aria-hidden="true">↓</span></a></div>
+        <div class="actions"><Button href={sitio.carta} icon="">Ver carta</Button><a class="historia-bajar" href="#historia-siembra">{portada.pista} <span aria-hidden="true">↓</span></a></div>
       </header>
       <ol class="historia-capitulos">
         {capitulos.map((c, n) => (
@@ -31,12 +31,13 @@ import '../styles/historia.css';
               <h3 set:html={c.titulo} />
               <p>{c.texto}</p>
               {c.final && (
-                <div class="actions"><Button href={sitio.mapa}>Cómo llegar</Button><Button href={sitio.carta} variant="arrow">Ver carta</Button></div>
+                <div class="actions"><Button href={sitio.mapa}>Cómo llegar</Button><Button href={sitio.carta} variant="arrow" icon="">Ver carta</Button></div>
               )}
             </div>
           </li>
         ))}
       </ol>
+      <p class="historia-nota">Imágenes: recreación ilustrativa.</p>
       <ol class="historia-pasos" aria-hidden="true">
         {capitulos.map(c => <li data-paso>{c.etapa}</li>)}
       </ol>

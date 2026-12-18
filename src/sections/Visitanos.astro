@@ -1,9 +1,0 @@
----
-import Button from '../components/Button.astro';
-import { visitanos } from '../data/copys';
-import { sitio } from '../data/sitio';
----
-<section class="wrap section" id="visitanos" aria-labelledby="visit-title"><div class="section-head">
-  <div><span class="overline">{visitanos.overline}</span><h2 id="visit-title" set:html={visitanos.titulo} /></div>
-  <div><p set:html={sitio.direccion.join('<br>')} /><Button href={sitio.mapa}>Cómo llegar</Button></div>
-</div></section>

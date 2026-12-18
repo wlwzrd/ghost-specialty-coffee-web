@@ -1,0 +1,18 @@
+---
+// Tarjetas al final de la portada que llevan a las demás páginas.
+import { explora } from '../data/copys';
+---
+<section class="wrap section explora" aria-labelledby="explora-title">
+  <span class="overline">{explora.overline}</span>
+  <h2 id="explora-title" set:html={explora.titulo} />
+  <ul>
+    {explora.tarjetas.map(t => (
+      <li><a href={t.href}>
+        <img src={t.imagen.src} width={t.imagen.width} height={t.imagen.height} alt={t.imagen.alt} loading="lazy" decoding="async">
+        <span class="explora-titulo">{t.titulo} <span aria-hidden="true">→</span></span>
+        <span class="explora-texto">{t.texto}</span>
+        {t.ilustrativa && <span class="nota-ilustrativa">Recreación ilustrativa</span>}
+      </a></li>
+    ))}
+  </ul>
+</section>

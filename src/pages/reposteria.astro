@@ -1,0 +1,25 @@
+---
+import Pagina from '../components/Pagina.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import CartaCategoria from '../components/CartaCategoria.astro';
+import Button from '../components/Button.astro';
+import { paginas } from '../data/copys';
+import { reposteria } from '../data/productos';
+import { categorias } from '../data/carta';
+import { sitio } from '../data/sitio';
+import '../styles/carta.css';
+const p = paginas.reposteria;
+const delHorno = categorias.filter(c => c.id === 'postres' || c.id === 'panaderia').map(c => ({ ...c, imagen: undefined }));
+---
+<Pagina titulo="Repostería y panadería" descripcion={p.descripcion}>
+  <CabeceraPagina overline={p.overline} titulo={p.titulo} texto={p.texto} />
+  <section class="wrap section pastries" id="reposteria" aria-label="Fotos de la repostería">
+    <div class="pastry-grid">
+      {reposteria.map(r => <figure><img src={r.src} width={r.width} height={r.height} alt={r.alt} loading="lazy" decoding="async"><figcaption>{r.nombre}</figcaption></figure>)}
+    </div>
+  </section>
+  <div class="wrap">
+    {delHorno.map((c, n) => <CartaCategoria categoria={c} numero={n + 1} />)}
+    <p class="pagina-cierre"><Button href={sitio.carta} icon="">Ver la carta completa</Button></p>
+  </div>
+</Pagina>

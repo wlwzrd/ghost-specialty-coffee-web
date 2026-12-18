@@ -1,0 +1,13 @@
+---
+// Encabezado oscuro de las páginas internas: antetítulo, título (h1) y texto.
+interface Props { overline: string; titulo: string; texto?: string }
+const { overline, titulo, texto } = Astro.props;
+---
+<header class="cabecera-pagina">
+  <div class="wrap">
+    <span class="overline">{overline}</span>
+    <h1 set:html={titulo} />
+    {texto && <p>{texto}</p>}
+    <slot />
+  </div>
+</header>
