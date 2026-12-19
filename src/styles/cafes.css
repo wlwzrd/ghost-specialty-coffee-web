@@ -22,7 +22,8 @@
 .cafe-tarjeta dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.85rem;border-top:1px solid var(--rule);padding-top:12px}
 .cafe-tarjeta dt{color:var(--muted)}
 .cafe-tarjeta dd{margin:0}
-.cafe-peso{margin:12px 0 0;font-size:.85rem;color:var(--muted)}
+.cafe-precio{margin:14px 0 0;font-size:.85rem;color:var(--muted);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cafe-precio span{font-size:1.25rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 @media(max-width:760px){
   .cafes-head{grid-template-columns:1fr}
   .cafes-pista{grid-auto-columns:70vw}

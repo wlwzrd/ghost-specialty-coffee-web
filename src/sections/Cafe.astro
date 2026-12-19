@@ -3,6 +3,7 @@
 // Sin JavaScript es una fila con desplazamiento horizontal; src/lib/carrusel.ts añade las flechas y el contador.
 import { cafesIntro, cafes } from '../data/cafes';
 import '../styles/cafes.css';
+const precio = (n: number) => `$${n.toLocaleString('es-CO')}`;
 ---
 <section class="section cafes" id="cafe" aria-labelledby="cafes-title" data-carrusel>
   <div class="wrap cafes-head">
@@ -30,7 +31,7 @@ import '../styles/cafes.css';
         <h3>{c.nombre}</h3>
         {c.notas && <p class="cafe-notas">{c.notas}</p>}
         <dl>{c.datos.map(d => <><dt>{d.etiqueta}</dt><dd>{d.valor}</dd></>)}</dl>
-        <p class="cafe-peso">Bolsa de {c.peso} · en grano</p>
+        <p class="cafe-precio"><span>{precio(c.precio)}</span> Bolsa de {c.peso} · en grano</p>
       </li>
     ))}
   </ul>
