@@ -8,12 +8,6 @@ export const barra = {
   videoLabel: 'El vertido de leche sobre el espresso',
 };
 
-export const cafe = {
-  overline: 'CAFÉ PARA LLEVAR',
-  titulo: 'Un poco de Ghost,<br><em>en casa.</em>',
-  texto: 'Encuentra café para preparar en casa y pregunta por las referencias, la molienda y las presentaciones disponibles en barra.',
-};
-
 export const cocina = {
   overline: 'COCINA DE GHOST',
   titulo: 'De la barra<br><em>a la mesa.</em>',

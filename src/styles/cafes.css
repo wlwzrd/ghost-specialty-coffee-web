@@ -1,0 +1,30 @@
+/* Café para llevar: carrusel de bolsas. Colores y tipografía del Manual de Marca v3 (tokens.css). */
+.cafes{overflow:hidden}
+.cafes-head{display:grid;grid-template-columns:1fr minmax(240px,380px);gap:24px;align-items:end}
+.cafes-lateral p{color:var(--muted);margin:0}
+.cafes-controles{display:flex;align-items:center;gap:14px;margin-top:20px}
+.cafes-controles[hidden]{display:none}
+.cafes-flecha{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font:700 1.15rem/1 var(--sans);cursor:pointer;transition:background .2s,color .2s}
+.cafes-flecha:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.cafes-flecha:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+.cafes-flecha:disabled{opacity:.3;cursor:default}
+.cafes-contador{font-weight:700;font-variant-numeric:tabular-nums;min-width:4.5em;text-align:center}
+.cafes-pista{list-style:none;margin:32px 0 0;padding:0 max(4vw,calc((100vw - 1160px)/2)) 12px;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(250px,28vw,360px);gap:clamp(14px,2.4vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(4vw,calc((100vw - 1160px)/2));scrollbar-width:none;overscroll-behavior-x:contain}
+.cafes-pista::-webkit-scrollbar{display:none}
+.cafes-pista:focus-visible{outline:2px solid var(--acento);outline-offset:4px}
+.cafe-tarjeta{scroll-snap-align:start}
+.cafe-tarjeta figure{position:relative;margin:0}
+.cafe-tarjeta img{aspect-ratio:4/5;object-fit:cover;object-position:center 60%;border-radius:4px;background:#ECEAE4}
+.cafe-edicion{position:absolute;top:12px;left:12px;background:var(--coral);color:#000;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.cafe-marca{display:block;margin-top:16px;color:var(--acento);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.cafe-tarjeta h3{margin:6px 0 0;font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:clamp(1.4rem,2.2vw,1.75rem);line-height:1.1}
+.cafe-notas{margin:10px 0 0;font-size:.95rem}
+.cafe-tarjeta dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.85rem;border-top:1px solid var(--rule);padding-top:12px}
+.cafe-tarjeta dt{color:var(--muted)}
+.cafe-tarjeta dd{margin:0}
+.cafe-peso{margin:12px 0 0;font-size:.85rem;color:var(--muted)}
+@media(max-width:760px){
+  .cafes-head{grid-template-columns:1fr}
+  .cafes-pista{grid-auto-columns:70vw}
+  .cafes-flecha:hover:not(:disabled){background:transparent;color:var(--ink)}
+}
