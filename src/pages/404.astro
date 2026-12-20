@@ -1,11 +1,25 @@
 ---
 import BaseLayout from '../components/BaseLayout.astro';
 import Button from '../components/Button.astro';
+import '../styles/granos404.css';
 ---
 <BaseLayout titulo="Página no encontrada · Ghost Specialty Coffee">
-  <main class="wrap" id="contenido">
-    <h1>Esta página no existe</h1>
-    <p>Puede que el enlace haya cambiado.</p>
-    <p><Button href="/" icon="">Volver al inicio</Button></p>
+  <main class="wrap granos404" id="contenido">
+    <div class="granos404-texto">
+      <h1><span class="granos404-oculto">Error 404: </span>Esta página no existe</h1>
+      <p>Puede que el enlace haya cambiado. Mientras tanto, pasa el cursor o el dedo por los granos. Si haces clic, los molemos.</p>
+    </div>
+    <div class="granos404-lienzo" data-granos404>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <p class="granos404-aviso" data-granos404-aviso aria-live="polite"></p>
+    <p class="actions">
+      <Button href="/" icon="">Volver al inicio</Button>
+      <button type="button" class="arrow granos404-moler" data-granos404-moler hidden>Moler los granos</button>
+    </p>
   </main>
 </BaseLayout>
+<script>
+  import { initGranos404 } from '../lib/granos404';
+  initGranos404();
+</script>
