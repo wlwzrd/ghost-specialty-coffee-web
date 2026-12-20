@@ -9,17 +9,18 @@
 .granos404-lienzo canvas.apagado{opacity:0;pointer-events:none}
 
 /* Clip de la molienda: aparece centrado al moler y se queda en el último cuadro. */
-.granos404-clip{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 50% 50% at center,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at center,#000 70%,transparent 100%)}
+.granos404-clip{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 50% 50% at center,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at center,#000 55%,transparent 100%)}
 .granos404-clip.visible{opacity:1}
 .granos404-clip video,.granos404-clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
 .granos404-clip img{opacity:0;transition:opacity .4s}
 .granos404-clip.final img{opacity:1}
 
 
-.granos404-pista{font-size:.85rem;color:var(--muted)}
-.granos404-aviso{min-height:1.6em;font-weight:700;margin-top:6px}
-.granos404 .actions{justify-content:center;margin-top:12px}
-.granos404-moler{background:none;border:0;padding:0;font:inherit;font-weight:660;color:var(--ink);text-decoration:underline;text-underline-offset:.24em;cursor:pointer}
+.granos404-cierre{font-size:clamp(1.05rem,1.8vw,1.3rem);font-weight:700;max-width:34rem}
+.granos404-aviso{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.granos404 .actions{justify-content:center;margin-top:18px}
+.granos404-moler{display:inline-flex;align-items:center;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;color:#FFFFFF;background:var(--acento);cursor:pointer;transition:background .2s}
+@media(hover:hover){.granos404-moler:hover:not(:disabled){background:var(--ink)}}
 .granos404-moler:disabled{opacity:.5;cursor:default}
 .granos404-moler:focus-visible{outline:2px solid var(--acento);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.granos404-clip,.granos404-clip img,.granos404-lienzo canvas{transition:none}}

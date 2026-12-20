@@ -14,7 +14,7 @@ interface Grano {
 
 const FOTOS = [1, 2, 3, 4, 5].map(i => `/images/granos/grano-${i}.webp`);
 const INICIO_CLIP = 1.6; // segundos: el video empieza con el 404 quieto; se salta esa parte.
-const MENSAJE = 'Recién molido. Esta página no existía, pero el café sí. ¿Nos vemos en la barra?';
+const MENSAJE = 'Recién molido.'; // Solo para lectores de pantalla (el aviso está oculto a la vista).
 
 const facilitar = (t: number) => t * t * (3 - 2 * t);
 
@@ -68,7 +68,6 @@ export function initGranos404(): void {
   const final = clip?.querySelector<HTMLImageElement>('img');
   const boton = document.querySelector<HTMLButtonElement>('[data-granos404-moler]');
   const aviso = document.querySelector<HTMLElement>('[data-granos404-aviso]');
-  const pista = document.querySelector<HTMLElement>('.granos404-pista');
   if (!raiz || !lienzo || !clip || !video || !final || !boton || !aviso) return;
   const g = lienzo.getContext('2d');
   if (!g) return;
@@ -106,7 +105,6 @@ export function initGranos404(): void {
     boton!.textContent = 'Moler los granos';
     boton!.disabled = false;
     aviso!.textContent = '';
-    if (pista) pista.hidden = false;
     dibujar();
   }
 
@@ -214,7 +212,6 @@ export function initGranos404(): void {
     molido = true;
     boton!.disabled = true;
     puntero.activo = false;
-    if (pista) pista.hidden = true;
     if (quieto.matches) {
       lienzo!.classList.add('apagado');
       mostrarClip();
