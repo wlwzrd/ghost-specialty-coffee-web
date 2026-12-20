@@ -4,17 +4,17 @@
 .granos404-texto h1{font-size:clamp(48px,8vw,112px);font-weight:700;letter-spacing:-.04em;line-height:.95}
 .granos404-texto h1 em{font-style:normal;color:var(--acento)}
 .granos404-texto p{color:var(--muted);font-size:clamp(1.02rem,1.6vw,1.25rem);max-width:34rem;margin:18px auto 0}
-.granos404-lienzo{flex:1;width:100%;min-height:clamp(260px,42vh,460px);margin-block:16px;position:relative}
-.granos404-lienzo canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:pan-y;transition:opacity .4s}
+.granos404-lienzo{width:min(100%,calc(52svh * 16 / 9));aspect-ratio:16/9;margin-block:16px;position:relative}
+.granos404-lienzo canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;cursor:pointer;touch-action:pan-y;transition:opacity .25s}
 .granos404-lienzo canvas.apagado{opacity:0;pointer-events:none}
 
 /* Clip de la molienda: aparece centrado al moler y se queda en el último cuadro. */
-.granos404-clip{position:absolute;inset:0;margin:auto;height:100%;max-width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000;opacity:0;transform:scale(.94);transition:opacity .6s,transform .6s;pointer-events:none}
-.granos404-clip.visible{opacity:1;transform:none}
-.granos404-clip video,.granos404-clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.granos404-clip{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 50% 50% at center,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at center,#000 70%,transparent 100%)}
+.granos404-clip.visible{opacity:1}
+.granos404-clip video,.granos404-clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
 .granos404-clip img{opacity:0;transition:opacity .4s}
 .granos404-clip.final img{opacity:1}
-@media(max-width:760px){.granos404-clip{aspect-ratio:3/4}.granos404-lienzo{min-height:min(52vh,440px)}}
+
 
 .granos404-pista{font-size:.85rem;color:var(--muted)}
 .granos404-aviso{min-height:1.6em;font-weight:700;margin-top:6px}

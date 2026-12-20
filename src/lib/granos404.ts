@@ -1,8 +1,8 @@
 // 404 "Muele el 404": granos de café reales (fotos de Ghost, /images/granos/) que forman el número.
 // - Al pasar el cursor o el dedo, los granos se apartan y vuelven a su sitio.
-// - Al hacer clic en el lienzo o en "Moler los granos", los granos caen girando al centro y entra
-//   el clip real de la molienda (public/motion/molida*.mp4), que termina en la taza con café molido.
-// - Con "reducir movimiento" los granos quedan quietos y moler muestra directo la foto final.
+// - Al hacer clic en el lienzo o en "Moler los granos", entra el video 404-molida (Higgsfield), cuyo primer
+//   cuadro es este mismo 404 (semilla fija, lienzo 16:9): los granos giran, se muelen y caen en una taza.
+// - Con "reducir movimiento" los granos quedan quietos y moler muestra directo el cuadro final.
 
 type Estado = 'casa' | 'cae' | 'fuera';
 interface Grano {
@@ -13,7 +13,7 @@ interface Grano {
 }
 
 const FOTOS = [1, 2, 3, 4, 5].map(i => `/images/granos/grano-${i}.webp`);
-const INICIO_CLIP = 1.8; // segundos: el clip arranca con la taza vacía, justo antes de que caiga el molido.
+const INICIO_CLIP = 1.6; // segundos: el video empieza con el 404 quieto; se salta esa parte.
 const MENSAJE = 'Recién molido. Esta página no existía, pero el café sí. ¿Nos vemos en la barra?';
 
 const facilitar = (t: number) => t * t * (3 - 2 * t);
@@ -142,10 +142,10 @@ export function initGranos404(): void {
   function mostrarClip() {
     clip!.classList.add('visible');
     if (quieto.matches) { terminar(); return; }
-    const src = movil.matches ? '/motion/molida-movil.mp4' : '/motion/molida.mp4';
+    const src = movil.matches ? '/motion/404-molida-movil.mp4' : '/motion/404-molida.mp4';
     // Si el video no arranca (red lenta, formato no soportado), se muestra la foto final.
     const respaldo = window.setTimeout(terminar, 5000);
-    video!.addEventListener('playing', () => clearTimeout(respaldo), { once: true });
+    video!.addEventListener('playing', () => { clearTimeout(respaldo); lienzo!.classList.add('apagado'); }, { once: true });
     const arrancar = () => {
       video!.currentTime = INICIO_CLIP;
       video!.play().catch(() => { clearTimeout(respaldo); terminar(); });
@@ -198,10 +198,6 @@ export function initGranos404(): void {
         if (t >= 1) b.estado = 'fuera';
       }
     }
-    if (molido && !clip!.classList.contains('visible') && granos.filter(b => b.estado !== 'fuera').length < granos.length * 0.25) {
-      lienzo!.classList.add('apagado');
-      mostrarClip();
-    }
     dibujar(ahora);
     if (vivo || puntero.activo) requestAnimationFrame(paso);
     else animando = false;
@@ -220,21 +216,14 @@ export function initGranos404(): void {
     puntero.activo = false;
     if (pista) pista.hidden = true;
     if (quieto.matches) {
-      for (const b of granos) b.estado = 'fuera';
-      dibujar();
       lienzo!.classList.add('apagado');
       mostrarClip();
       return;
     }
-    // Primero los de afuera, que giran hacia el centro.
-    const ahora = performance.now();
-    const orden = [...granos].sort((a, b) => Math.hypot(b.x - w / 2, b.y - h / 2) - Math.hypot(a.x - w / 2, a.y - h / 2));
-    orden.forEach((b, i) => {
-      b.estado = 'cae'; b.sx = b.x; b.sy = b.y; b.sa = b.a;
-      b.t0 = ahora + i * (900 / orden.length) + Math.random() * 100;
-      b.dur = 700 + Math.random() * 300;
-    });
-    animar();
+    // Los granos vuelven a su sitio para empatar con el primer cuadro del video.
+    for (const b of granos) { b.x = b.hx; b.y = b.hy; b.a = b.ha; b.vx = b.vy = 0; }
+    dibujar();
+    mostrarClip();
   }
 
   const mover = (e: PointerEvent) => {
