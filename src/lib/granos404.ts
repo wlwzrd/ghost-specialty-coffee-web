@@ -18,6 +18,15 @@ const MENSAJE = 'Recién molido. Esta página no existía, pero el café sí. ¿
 
 const facilitar = (t: number) => t * t * (3 - 2 * t);
 
+// Azar con semilla fija: el 404 sale siempre igual, así coincide con el primer cuadro del video de la molienda.
+let semilla = 404;
+function azar(): number {
+  semilla = (semilla + 0x6D2B79F5) | 0;
+  let t = Math.imul(semilla ^ (semilla >>> 15), 1 | semilla);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
 function cargar(src: string): Promise<HTMLImageElement | null> {
   return new Promise(ok => {
     const img = new Image();
@@ -45,7 +54,7 @@ function puntosDelTexto(w: number, h: number, paso: number): { x: number; y: num
     const fila = Math.round(y / paso) % 2 ? paso / 2 : 0;
     for (let x = paso / 2 + fila; x < w; x += paso) {
       const i = (Math.floor(y) * c.width + Math.floor(x)) * 4 + 3;
-      if (datos[i] > 128) puntos.push({ x: x + (Math.random() - 0.5) * paso * 0.3, y: y + (Math.random() - 0.5) * paso * 0.3 });
+      if (datos[i] > 128) puntos.push({ x: x + (azar() - 0.5) * paso * 0.3, y: y + (azar() - 0.5) * paso * 0.3 });
     }
   }
   return puntos;
@@ -74,6 +83,7 @@ export function initGranos404(): void {
   const puntero = { x: -9999, y: -9999, activo: false };
 
   function construir() {
+    semilla = 404;
     const caja = lienzo!.getBoundingClientRect();
     w = caja.width; h = caja.height;
     if (!w || !h) return;
@@ -82,10 +92,10 @@ export function initGranos404(): void {
     const paso = Math.max(8, Math.min(w, h * 1.7) / 48);
     largo = paso * 1.35;
     granos = puntosDelTexto(w, h, paso).map(p => {
-      const ha = Math.random() * Math.PI * 2;
+      const ha = azar() * Math.PI * 2;
       return {
         x: p.x, y: p.y, vx: 0, vy: 0, hx: p.x, hy: p.y, a: ha, ha,
-        s: 0.85 + Math.random() * 0.3, sprite: Math.floor(Math.random() * Math.max(fotos.length, 1)),
+        s: 0.85 + azar() * 0.3, sprite: Math.floor(azar() * Math.max(fotos.length, 1)),
         estado: 'casa', t0: 0, dur: 0, sx: 0, sy: 0, sa: 0,
       };
     });
