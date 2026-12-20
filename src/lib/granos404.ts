@@ -14,7 +14,7 @@ interface Grano {
 
 const FOTOS = [1, 2, 3, 4, 5].map(i => `/images/granos/grano-${i}.webp`);
 const INICIO_CLIP = 1.6; // segundos: el video empieza con el 404 quieto; se salta esa parte.
-const MENSAJE = 'Recién molido.'; // Solo para lectores de pantalla (el aviso está oculto a la vista).
+const MENSAJE = 'Café listo.'; // Solo para lectores de pantalla (el aviso está oculto a la vista).
 
 const facilitar = (t: number) => t * t * (3 - 2 * t);
 
