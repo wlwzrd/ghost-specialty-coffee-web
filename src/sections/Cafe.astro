@@ -1,41 +1,52 @@
 ---
-// Café para llevar: carrusel con las referencias en grano (datos en src/data/cafes.ts).
-// Sin JavaScript es una fila con desplazamiento horizontal; src/lib/carrusel.ts añade las flechas y el contador.
+// Café para llevar: coverflow con las referencias en grano (datos en src/data/cafes.ts).
+// La bolsa activa va grande al centro y las vecinas más pequeñas detrás; debajo, su ficha y precio.
+// Sin JavaScript es una fila con desplazamiento horizontal; src/lib/coverflow.ts activa el coverflow.
+import Button from '../components/Button.astro';
 import { cafesIntro, cafes } from '../data/cafes';
+import { sitio } from '../data/sitio';
 import '../styles/cafes.css';
+const precio = (n: number) => `$${n.toLocaleString('es-CO')}`;
 ---
-<section class="section cafes" id="cafe" aria-labelledby="cafes-title" data-carrusel>
-  <div class="wrap cafes-head">
-    <div>
+<section class="section cafes" id="cafe" aria-labelledby="cafes-title" data-coverflow>
+  <div class="cafes-granos" aria-hidden="true">
+    {[1, 2, 3, 4, 5, 6, 7, 8].map(i => <img src={`/images/granos/grano-${i}.webp`} alt="" width="160" height="160" loading="lazy" decoding="async" data-grano>)}
+  </div>
+  <div class="wrap cafes-grid">
+    <div class="cafes-intro">
       <span class="overline">{cafesIntro.overline}</span>
       <h2 id="cafes-title" set:html={cafesIntro.titulo} />
-    </div>
-    <div class="cafes-lateral">
       <p>{cafesIntro.texto}</p>
-      <div class="cafes-controles" data-carrusel-controles hidden>
-        <button type="button" class="cafes-flecha" data-carrusel-anterior aria-label="Café anterior">←</button>
-        <span class="cafes-contador" data-carrusel-contador aria-live="polite">1 / {cafes.length}</span>
-        <button type="button" class="cafes-flecha" data-carrusel-siguiente aria-label="Café siguiente">→</button>
+      <div class="actions"><Button href={sitio.mapa}>Cómo llegar</Button><Button href={sitio.instagram} variant="arrow">Escríbenos</Button></div>
+    </div>
+    <div class="cafes-escenario">
+      <ul class="cafes-pista" data-coverflow-pista aria-label="Cafés en grano" aria-roledescription="carrusel" tabindex="0">
+        {cafes.map((c, n) => (
+          <li class="cafe-tarjeta" data-coverflow-item aria-roledescription="café" aria-label={`${n + 1} de ${cafes.length}: ${c.marca} ${c.nombre}`}>
+            <figure class="cafe-bolsa">
+              <img src={`/images/cafes/${c.id}-800.webp`} srcset={`/images/cafes/${c.id}-480.webp 480w, /images/cafes/${c.id}-800.webp 800w`} sizes="(max-width: 760px) 60vw, 340px" width="800" height="1200" alt={c.alt} loading={n < 3 ? 'eager' : 'lazy'} decoding="async" draggable="false">
+              {c.edicion && <span class="cafe-edicion">{c.edicion}</span>}
+            </figure>
+            <div class="cafe-ficha">
+              <span class="cafe-marca">{c.marca}</span>
+              <h3>{c.nombre}</h3>
+              {c.notas && <p class="cafe-notas">{c.notas}</p>}
+              <dl>{c.datos.map(d => <><dt>{d.etiqueta}</dt><dd>{d.valor}</dd></>)}</dl>
+              <p class="cafe-precio"><span>{precio(c.precio)}</span> Bolsa de {c.peso} · en grano</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="cafes-controles" data-coverflow-controles hidden>
+        <button type="button" class="cafes-flecha" data-coverflow-anterior aria-label="Café anterior">←</button>
+        <span class="cafes-contador" data-coverflow-contador aria-live="polite">1 / {cafes.length}</span>
+        <button type="button" class="cafes-flecha" data-coverflow-siguiente aria-label="Café siguiente">→</button>
       </div>
     </div>
   </div>
-  <ul class="cafes-pista" data-carrusel-pista aria-label="Cafés en grano" tabindex="0">
-    {cafes.map((c, n) => (
-      <li class="cafe-tarjeta" data-carrusel-item aria-label={`${n + 1} de ${cafes.length}: ${c.marca} ${c.nombre}`}>
-        <figure>
-          <img src={`/images/cafes/${c.id}-800.webp`} srcset={`/images/cafes/${c.id}-480.webp 480w, /images/cafes/${c.id}-800.webp 800w`} sizes="(max-width: 760px) 70vw, 360px" width="800" height="1200" alt={c.alt} loading={n < 3 ? 'eager' : 'lazy'} decoding="async">
-          {c.edicion && <span class="cafe-edicion">{c.edicion}</span>}
-        </figure>
-        <span class="cafe-marca">{c.marca}</span>
-        <h3>{c.nombre}</h3>
-        {c.notas && <p class="cafe-notas">{c.notas}</p>}
-        <dl>{c.datos.map(d => <><dt>{d.etiqueta}</dt><dd>{d.valor}</dd></>)}</dl>
-        <p class="cafe-peso">Bolsa de {c.peso} · en grano</p>
-      </li>
-    ))}
-  </ul>
 </section>
 <script>
-  import { initCarrusel } from '../lib/carrusel';
-  initCarrusel();
+  import { initCoverflow, initGranos } from '../lib/coverflow';
+  initCoverflow();
+  initGranos();
 </script>
