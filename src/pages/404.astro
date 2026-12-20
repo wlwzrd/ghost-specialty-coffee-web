@@ -5,13 +5,19 @@ import '../styles/granos404.css';
 ---
 <BaseLayout titulo="Página no encontrada · Ghost Specialty Coffee">
   <main class="wrap granos404" id="contenido">
-    <div class="granos404-texto">
-      <h1><span class="granos404-oculto">Error 404: </span>Esta página no existe</h1>
-      <p>Puede que el enlace haya cambiado. Mientras tanto, pasa el cursor o el dedo por los granos. Si haces clic, los molemos.</p>
-    </div>
+    <header class="granos404-texto">
+      <span class="overline">Error 404</span>
+      <h1>Sin aroma<br><em>por aquí.</em></h1>
+      <p>Ni nosotros pudimos encontrar esta página. Ven a nuestra barra y sigue disfrutando.</p>
+    </header>
     <div class="granos404-lienzo" data-granos404>
       <canvas aria-hidden="true"></canvas>
+      <figure class="granos404-clip" data-granos404-clip>
+        <video muted playsinline preload="none" aria-label="Café recién molido cayendo en una taza dosificadora"></video>
+        <img src="/motion/molida-fin.webp" width="1280" height="720" alt="Café recién molido en una taza dosificadora negra" loading="lazy" decoding="async">
+      </figure>
     </div>
+    <p class="granos404-pista">Pasa el cursor o el dedo por los granos. Si haces clic, los molemos.</p>
     <p class="granos404-aviso" data-granos404-aviso aria-live="polite"></p>
     <p class="actions">
       <Button href="/" icon="">Volver al inicio</Button>
