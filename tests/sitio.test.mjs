@@ -86,3 +86,16 @@ test('la carta tiene sus categorías y enlaza a QueRestó para pedir', () => {
   assert.match(html, /href="https:\/\/queresto\.com\/ghostspecialitycoffee\/"/);
   assert.match(html, /<link rel="canonical" href="https:\/\/www\.ghostcoffee\.com\.co\/carta">/);
 });
+
+test('el formulario de brunch del hotel existe, no se indexa y tiene sus tres pasos', () => {
+  const html = leer(join(dist, 'hotel', 'breakfast.html'));
+  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+  assert.doesNotMatch(html, /rel="canonical"/);
+  for (const paso of ['activar', 'pedido', 'firma', 'comprobante']) assert.match(html, new RegExp(`data-paso="${paso}"`), `falta el paso ${paso}`);
+  for (const opcion of ['Perico', 'Waffle bono', 'Fruta picada']) assert.ok(html.includes(opcion), `falta la opción ${opcion}`);
+  assert.match(html, /\$2\.500 COP/);
+  assert.match(readFileSync(new URL('../public/robots.txt', import.meta.url), 'utf8'), /Disallow: \/hotel\//);
+  const reglas = JSON.parse(readFileSync(new URL('../amplify-redirects.json', import.meta.url), 'utf8'));
+  assert.ok(reglas.some(r => r.source === '/hotel/breakfast' && r.target === '/hotel/breakfast.html' && r.status === '200'));
+  assert.match(readFileSync(new URL('../customHttp.yml', import.meta.url), 'utf8'), /connect-src 'self' https:\/\/\*\.on\.aws/);
+});

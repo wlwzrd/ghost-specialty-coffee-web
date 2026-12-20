@@ -1,0 +1,85 @@
+/* Formulario de brunch del hotel (/hotel/breakfast). Pensado para tablet o celular en la barra.
+   Colores y fuente del manual de marca (tokens.css): cobalto para la acción principal, Arial. */
+.brunch-cabecera{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(760px,92%);margin:0 auto;padding:14px 0;border-bottom:1px solid var(--rule)}
+.brunch-cabecera img,.brunch-documento-cabecera img{width:64px;height:64px}
+.brunch-cabecera div,.brunch-documento-cabecera div{text-align:right;line-height:1.25}
+.brunch-cabecera strong,.brunch-documento-cabecera strong{display:block;font-size:1.05rem}
+.brunch-cabecera span,.brunch-documento-cabecera span{font-size:.8rem;color:var(--muted)}
+
+.brunch{width:min(760px,92%);margin:0 auto;padding:22px 0 60px;font-size:1.05rem}
+.brunch h1{font-size:clamp(2rem,6vw,2.8rem);letter-spacing:-.03em;line-height:1.05;margin:.2em 0 .3em}
+.brunch h1:focus{outline:none}
+.brunch-subtitulo{font-size:1.15rem;letter-spacing:0;line-height:1.2;margin:0 0 6px}
+.brunch-ayuda{color:var(--muted);font-size:.95rem;margin:0 0 12px}
+.brunch-ayuda strong{color:var(--ink)}
+
+.brunch-pasos{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 8px;counter-reset:paso;font-size:.8rem;font-weight:bold;color:var(--muted)}
+.brunch-pasos li{counter-increment:paso;flex:1;border-top:4px solid var(--rule);padding-top:6px}
+.brunch-pasos li::before{content:counter(paso) ". "}
+.brunch-pasos li[aria-current]{border-color:var(--acento);color:var(--ink)}
+
+.brunch-tarjeta{background:var(--white);border:1px solid var(--rule);border-radius:14px;padding:16px;margin:0 0 16px;min-width:0}
+.brunch-tarjeta>legend{font-weight:bold;font-size:1.05rem;padding:0 6px}
+.brunch-campos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 14px}
+.brunch-campo--ancho{grid-column:1/-1}
+.brunch label{display:block;font-weight:bold;margin:8px 0 6px;font-size:.95rem}
+.brunch small{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+.brunch input:not([type=radio],[type=checkbox]),.brunch textarea{width:100%;font:inherit;min-height:50px;padding:10px 12px;border:1px solid #8A867E;border-radius:10px;background:var(--white);color:var(--ink)}
+.brunch textarea{resize:vertical;min-height:70px}
+.brunch input:focus-visible,.brunch textarea:focus-visible,.brunch button:focus-visible,.brunch-opcion:has(input:focus-visible){outline:3px solid var(--acento);outline-offset:2px}
+.brunch input:user-invalid,.brunch textarea:user-invalid{border-color:#B3261E}
+.brunch-contador{display:flex;gap:6px}
+.brunch-contador input{text-align:center;font-weight:bold}
+.brunch-contador .brunch-boton{min-width:50px;padding:0;font-size:1.4rem}
+
+.brunch-categoria{border:0;padding:0;margin:10px 0 0;min-width:0}
+.brunch-categoria legend{font-weight:bold;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:0;margin-bottom:8px}
+.brunch-opciones{display:flex;flex-wrap:wrap;gap:8px}
+.brunch .brunch-opcion{position:relative;margin:0;font-weight:normal}
+.brunch-opcion input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.brunch-opcion span{display:flex;align-items:center;min-height:48px;padding:10px 16px;border:1px solid #8A867E;border-radius:999px;background:var(--white)}
+.brunch-opcion input:checked+span{background:var(--acento);border-color:var(--acento);color:var(--white);font-weight:bold}
+.brunch-opcion input:checked+span::before{content:"✓";margin-right:8px}
+
+.brunch-acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:14px}
+.brunch-boton{font:inherit;font-weight:bold;min-height:50px;padding:10px 22px;border-radius:999px;border:1px solid var(--acento);background:var(--acento);color:var(--white);cursor:pointer}
+.brunch-boton:hover{background:#2443B5}
+.brunch-boton--sec{background:var(--white);color:var(--ink);border-color:#8A867E}
+.brunch-boton--sec:hover{background:var(--paper)}
+.brunch-boton:disabled{opacity:.45;cursor:not-allowed}
+
+.brunch-aviso{margin:8px 0;font-weight:bold;font-size:.95rem}
+.brunch-aviso:empty{display:none}
+.brunch-aviso--error{color:#B3261E}
+.brunch-aviso--alerta{background:var(--citrico);color:#000000;padding:10px 14px;border-radius:10px}
+.brunch-aviso--ok{background:var(--acento);color:var(--white);padding:10px 14px;border-radius:10px}
+
+.brunch-lienzo{display:block;width:100%;aspect-ratio:600/220;background:var(--white);border:2px dashed #8A867E;border-radius:12px;touch-action:none;cursor:crosshair}
+.brunch-lienzo--bloqueado{border-style:solid;border-color:var(--acento);cursor:default;background:#F2F4FC}
+.brunch-check{display:flex !important;gap:12px;align-items:flex-start;font-weight:bold}
+.brunch-check input{width:26px;height:26px;flex:none;margin:0;accent-color:var(--acento)}
+.brunch-check:has(input:disabled){color:var(--muted)}
+
+.brunch-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:0 0 14px}
+.brunch-datos dt{font-size:.72rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.brunch-datos dd{margin:0;font-weight:bold;overflow-wrap:anywhere}
+.brunch-tabla-envoltura{overflow-x:auto}
+.brunch-tabla{width:100%;border-collapse:collapse;font-size:.95rem;margin-bottom:8px}
+.brunch-tabla th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 8px 6px 0}
+.brunch-tabla td{padding:8px 8px 8px 0;border-top:1px solid var(--rule)}
+.brunch-tabla td:first-child{font-weight:bold}
+.brunch-etiqueta{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 0 2px}
+.brunch-texto-libre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.brunch-total{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);padding-top:10px;margin:14px 0 0;font-weight:bold}
+
+.brunch-documento{background:var(--white);border:1px solid var(--rule);border-radius:4px;padding:clamp(18px,4vw,40px);box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.brunch-documento-cabecera{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.brunch-documento-titulo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brunch-documento-titulo strong{color:var(--acento)}
+.brunch-documento-firma{margin-top:18px}
+.brunch-documento-firma canvas{display:block;width:min(320px,100%);height:auto;border-bottom:1px solid var(--ink)}
+.brunch-documento-firma p{font-size:.9rem;margin-top:4px}
+.brunch-sello{margin-top:24px;padding-top:10px;border-top:1px solid var(--rule);font-size:.68rem;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+
+@media(max-width:600px){.brunch-campos{grid-template-columns:1fr 1fr}.brunch-campo:last-child{grid-column:1/-1}.brunch-acciones .brunch-boton{flex:1}}
+@media print{.brunch-cabecera,.brunch-no-imprimir{display:none !important}.brunch{width:100%;padding:0}.brunch-documento{border:0;box-shadow:none;padding:0}}

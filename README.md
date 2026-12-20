@@ -29,6 +29,10 @@ Para cambiar un texto, edita `src/data/copys.ts`. Para agregar un postre, sube l
 
 La CSP solo permite estilos y scripts de la propia web, así que no se pueden poner `<script>` ni `style=""` en línea; `npm test` falla si aparece alguno.
 
+## Brunch del hotel
+
+`/hotel/breakfast` es el formulario que llenan y firman los huéspedes de bithotels El Peñón en la tablet de la barra. No sale en el menú ni en buscadores. Su servidor (PDF firmado, correo y registro) está en [aws/brunch/](aws/brunch/README.md), con los pasos para desplegarlo. El menú, el horario y la tarifa se cambian en `aws/brunch/src/menu.json`.
+
 ## Trabajar en local
 
 Necesita Node 22.

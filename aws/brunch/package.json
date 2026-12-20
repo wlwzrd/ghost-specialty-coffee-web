@@ -1,0 +1,13 @@
+{
+  "name": "ghost-brunch-api",
+  "private": true,
+  "type": "module",
+  "description": "Servidor del formulario de brunch del hotel (AWS Lambda). Ver README.md.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  }
+}
