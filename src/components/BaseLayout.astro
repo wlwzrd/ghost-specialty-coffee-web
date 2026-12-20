@@ -10,8 +10,10 @@ interface Props {
   descripcion?: string;
   canonica?: boolean;
   saltar?: boolean;
+  // Páginas internas (como /hotel/breakfast) que no deben salir en buscadores.
+  noindex?: boolean;
 }
-const { titulo, descripcion, canonica = false, saltar = false } = Astro.props;
+const { titulo, descripcion, canonica = false, saltar = false, noindex = false } = Astro.props;
 // Sin "index.html" ni ".html" al final: la canónica de la portada es https://www.ghostcoffee.com.co/
 const url = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site).href;
 ---
@@ -20,6 +22,7 @@ const url = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.sit
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   {canonica && <link rel="canonical" href={url}>}
+  {noindex && <meta name="robots" content="noindex, nofollow">}
   {descripcion && <meta name="description" content={descripcion}>}
   <meta name="theme-color" content={sitio.colorTema}>
   <title>{titulo}</title>

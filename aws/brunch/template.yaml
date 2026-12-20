@@ -1,0 +1,111 @@
+# Infraestructura del brunch del hotel en AWS (SAM). Se despliega una vez por entorno:
+#   sam build && sam deploy --guided --stack-name ghost-brunch-dev   (develop)
+#   sam build && sam deploy --guided --stack-name ghost-brunch-prod  (producción)
+# Pasos completos en README.md.
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Ghost Specialty Coffee · formulario de brunch del hotel (PDF firmado, correo y registro)
+
+Parameters:
+  Stage:
+    Type: String
+    AllowedValues: [dev, prod]
+    Default: dev
+  AllowedOrigin:
+    Type: String
+    Description: Origen de la web que puede llamar al servidor, p. ej. https://dev.ghostcoffee.com.co
+  DeviceKeys:
+    Type: String
+    NoEcho: true
+    Description: 'Dispositivos de la barra, "Nombre:clave" separados por comas (claves de 24+ caracteres)'
+  RoomSecret:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+    Description: Secreto para los códigos de los QR de las habitaciones (32+ caracteres). Si lo cambias, hay que reimprimir los QR.
+  MailFrom:
+    Type: String
+    Description: Remitente verificado en Amazon SES, p. ej. brunch@ghostcoffee.com.co
+  MailTo:
+    Type: String
+    Description: Correos que reciben el PDF, separados por comas
+
+Resources:
+  Pedidos:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: cola, AttributeType: S }
+        - { AttributeName: creada, AttributeType: S }
+      KeySchema: [{ AttributeName: pk, KeyType: HASH }]
+      # Solicitudes de los huéspedes todavía abiertas (solo las que tienen el atributo cola).
+      GlobalSecondaryIndexes:
+        - IndexName: Abiertas
+          KeySchema: [{ AttributeName: cola, KeyType: HASH }, { AttributeName: creada, KeyType: RANGE }]
+          Projection: { ProjectionType: ALL }
+      TimeToLiveSpecification: { AttributeName: vence, Enabled: true }
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      SSESpecification: { SSEEnabled: true }
+
+  Comprobantes:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      VersioningConfiguration: { Status: Enabled }
+      BucketEncryption:
+        ServerSideEncryptionConfiguration: [{ ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 } }]
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls: { Rules: [{ ObjectOwnership: BucketOwnerEnforced }] }
+
+  Api:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: src/index.handler
+      Runtime: nodejs22.x
+      Architectures: [arm64]
+      MemorySize: 512
+      Timeout: 15
+      Environment:
+        Variables:
+          STAGE: !Ref Stage
+          TABLE_NAME: !Ref Pedidos
+          BUCKET_NAME: !Ref Comprobantes
+          DEVICE_KEYS: !Ref DeviceKeys
+          ROOM_SECRET: !Ref RoomSecret
+          MAIL_FROM: !Ref MailFrom
+          MAIL_TO: !Ref MailTo
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref Pedidos }
+        - S3WritePolicy: { BucketName: !Ref Comprobantes }
+        - Statement:
+            - Effect: Allow
+              Action: ses:SendEmail
+              Resource: !Sub arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/*
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowOrigins: [!Ref AllowedOrigin]
+          AllowMethods: [POST]
+          AllowHeaders: [authorization, content-type]
+          MaxAge: 600
+
+Outputs:
+  ApiUrl:
+    Description: Pon esta URL (sin la barra final) en la variable PUBLIC_BRUNCH_API de la rama en Amplify
+    Value: !GetAtt ApiUrl.FunctionUrl
+  Bucket:
+    Description: Bucket con los PDF firmados
+    Value: !Ref Comprobantes
+  Tabla:
+    Description: Tabla con el registro de pedidos
+    Value: !Ref Pedidos

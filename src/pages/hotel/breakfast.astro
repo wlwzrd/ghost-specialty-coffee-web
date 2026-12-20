@@ -1,0 +1,158 @@
+---
+// Formulario de brunch para huéspedes de bithotels El Peñón. Se llena y firma en el dispositivo de la barra de Ghost.
+// Paso 1: datos y opciones por persona. Paso 2: resumen, firma y autorización. Paso 3: comprobante (PDF por correo).
+// El servidor está en aws/brunch/; su URL llega en la variable PUBLIC_BRUNCH_API al construir la web.
+import BaseLayout from '../../components/BaseLayout.astro';
+import BrunchPersonas from '../../components/BrunchPersonas.astro';
+import BrunchContador from '../../components/BrunchContador.astro';
+import { brunch, pesos } from '../../data/brunch';
+import '../../styles/brunch.css';
+
+const api = (import.meta.env.PUBLIC_BRUNCH_API ?? '').replace(/\/+$/, '');
+---
+<BaseLayout titulo="Brunch del hotel · Ghost Specialty Coffee" noindex>
+  <header class="brunch-cabecera">
+    <img src="/images/ghost-firma.jpg" width="64" height="64" alt="Ghost Specialty Coffee">
+    <div>
+      <strong>{brunch.hotel}</strong>
+      <span>{brunch.ciudad}</span>
+    </div>
+  </header>
+
+  <main class="brunch" id="contenido" data-brunch data-api={api} data-tarifa={pesos(brunch.tarifaPedido)}>
+    <noscript><p class="brunch-aviso brunch-aviso--error">Este formulario necesita JavaScript.</p></noscript>
+
+    <!-- Activación del dispositivo de la barra -->
+    <section class="brunch-paso" data-paso="activar" hidden aria-labelledby="t-activar">
+      <h1 id="t-activar">Activar dispositivo</h1>
+      <p class="brunch-ayuda">Este formulario solo funciona en los dispositivos de la barra de Ghost. Escribe la clave de activación una sola vez.</p>
+      <form data-form-activar class="brunch-tarjeta">
+        <label for="clave">Clave del dispositivo</label>
+        <input id="clave" name="clave" type="password" autocomplete="off" required minlength="24" maxlength="200">
+        <button type="submit" class="brunch-boton">Activar</button>
+      </form>
+      <p class="brunch-aviso" data-estado-activar role="status"></p>
+    </section>
+
+    <!-- Paso 1 -->
+    <form class="brunch-paso" data-paso="pedido" hidden novalidate aria-labelledby="t-pedido">
+      <ol class="brunch-pasos" aria-label="Pasos"><li aria-current="step">Pedido</li><li>Firma</li><li>Comprobante</li></ol>
+      <h1 id="t-pedido">Brunch del hotel</h1>
+      <p class="brunch-ayuda">{brunch.incluye} <strong>{brunch.tarifaTexto}: {pesos(brunch.tarifaPedido)}</strong></p>
+      <p class="brunch-aviso" data-horario role="status"></p>
+
+      <section class="brunch-solicitudes" data-solicitudes hidden aria-labelledby="t-solicitudes">
+        <div class="brunch-solicitudes-cabecera">
+          <h2 id="t-solicitudes" class="brunch-subtitulo">Pedidos desde las habitaciones <span class="brunch-contador-sol" data-contador-sol></span></h2>
+          <button type="button" class="brunch-boton brunch-boton--sec brunch-boton--chico" data-actualizar-sol>Actualizar</button>
+        </div>
+        <p class="brunch-aviso" data-estado-sol role="status"></p>
+        <ul class="brunch-lista-sol" data-lista-sol></ul>
+      </section>
+
+      <p class="brunch-aviso brunch-aviso--info" data-desde-solicitud hidden>
+        <span data-desde-solicitud-texto></span>
+        <button type="button" class="brunch-enlace" data-quitar-solicitud>Tomar un pedido nuevo</button>
+      </p>
+
+      <fieldset class="brunch-tarjeta">
+        <legend>Datos del responsable</legend>
+        <div class="brunch-campos">
+          <div class="brunch-campo brunch-campo--ancho">
+            <label for="nombre">Nombre del responsable *</label>
+            <input id="nombre" name="nombre" required minlength="2" maxlength="120" autocomplete="off">
+          </div>
+          <div class="brunch-campo">
+            <label for="habitacion">Habitación *</label>
+            <input id="habitacion" name="habitacion" required inputmode="numeric" maxlength="4" pattern={brunch.habitacion.patron.replace(/^\^|\$$/g, '')} aria-describedby="hab-ayuda" autocomplete="off">
+            <small id="hab-ayuda">{brunch.habitacion.ayuda}</small>
+          </div>
+          <div class="brunch-campo">
+            <label for="mesa">Mesa</label>
+            <input id="mesa" name="mesa" maxlength="30" autocomplete="off">
+          </div>
+          <div class="brunch-campo">
+            <BrunchContador />
+          </div>
+        </div>
+      </fieldset>
+
+      <BrunchPersonas />
+
+      <fieldset class="brunch-tarjeta">
+        <legend>Adiciones y observaciones</legend>
+        <label for="adiciones">Adiciones</label>
+        <textarea id="adiciones" name="adiciones" maxlength="1000" rows="2"></textarea>
+        <label for="observaciones">Observaciones o solicitudes especiales</label>
+        <textarea id="observaciones" name="observaciones" maxlength="2000" rows="3"></textarea>
+      </fieldset>
+
+      <p class="brunch-aviso brunch-aviso--error" data-error-pedido role="alert"></p>
+      <div class="brunch-acciones">
+        <button type="submit" class="brunch-boton">Revisar desayuno</button>
+      </div>
+      <p class="brunch-pie-barra"><a href="/hotel/qr">Imprimir los QR de las habitaciones</a></p>
+    </form>
+
+
+    <!-- Paso 2 -->
+    <section class="brunch-paso" data-paso="firma" hidden aria-labelledby="t-firma">
+      <ol class="brunch-pasos" aria-label="Pasos"><li>Pedido</li><li aria-current="step">Firma</li><li>Comprobante</li></ol>
+      <h1 id="t-firma" tabindex="-1">Revisa tu desayuno</h1>
+      <div class="brunch-tarjeta" data-resumen></div>
+
+      <div class="brunch-tarjeta">
+        <h2 class="brunch-subtitulo">Firma</h2>
+        <p class="brunch-ayuda" data-ayuda-firma>Firma con el dedo o con el mouse dentro del recuadro.</p>
+        <canvas class="brunch-lienzo" data-lienzo width="600" height="220" aria-label="Recuadro para la firma del huésped"></canvas>
+        <div class="brunch-acciones">
+          <button type="button" class="brunch-boton brunch-boton--sec" data-borrar>Borrar firma</button>
+          <button type="button" class="brunch-boton brunch-boton--sec" data-confirmar disabled>Confirmar firma</button>
+        </div>
+      </div>
+
+      <div class="brunch-tarjeta">
+        <h2 class="brunch-subtitulo">Tratamiento de datos</h2>
+        <p class="brunch-ayuda">{brunch.tratamientoDatos}</p>
+        <label class="brunch-check"><input type="checkbox" data-acepta disabled> <span>{brunch.consentimiento}</span></label>
+      </div>
+
+      <p class="brunch-aviso brunch-aviso--error" data-error-firma role="alert"></p>
+      <div class="brunch-acciones">
+        <button type="button" class="brunch-boton brunch-boton--sec" data-volver>Volver al paso 1</button>
+        <button type="button" class="brunch-boton" data-finalizar disabled>Aceptar y finalizar</button>
+      </div>
+    </section>
+
+    <!-- Paso 3 -->
+    <section class="brunch-paso" data-paso="comprobante" hidden aria-labelledby="t-comprobante">
+      <ol class="brunch-pasos brunch-no-imprimir" aria-label="Pasos"><li>Pedido</li><li>Firma</li><li aria-current="step">Comprobante</li></ol>
+      <p class="brunch-aviso brunch-no-imprimir" data-estado-correo role="status"></p>
+      <article class="brunch-documento" data-documento>
+        <header class="brunch-documento-cabecera">
+          <img src="/images/ghost-firma.jpg" width="64" height="64" alt="Ghost Specialty Coffee">
+          <div><strong>{brunch.hotel}</strong><span>{brunch.ciudad}</span></div>
+        </header>
+        <div class="brunch-documento-titulo">
+          <h1 id="t-comprobante" tabindex="-1">Comprobante de brunch</h1>
+          <strong data-folio></strong>
+        </div>
+        <p class="brunch-ayuda" data-fecha></p>
+        <div data-resumen-final></div>
+        <div class="brunch-documento-firma">
+          <canvas data-firma-final width="600" height="220" aria-label="Firma del huésped"></canvas>
+          <p data-firmante></p>
+        </div>
+        <footer class="brunch-sello" data-sello></footer>
+      </article>
+      <div class="brunch-acciones brunch-no-imprimir">
+        <button type="button" class="brunch-boton brunch-boton--sec" data-descargar>Descargar PDF</button>
+        <button type="button" class="brunch-boton" data-nuevo>Nuevo pedido</button>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+<script>
+  import { initBrunch } from '../../lib/brunch';
+  initBrunch();
+</script>

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /hotel/
 
 Sitemap: https://www.ghostcoffee.com.co/sitemap.xml

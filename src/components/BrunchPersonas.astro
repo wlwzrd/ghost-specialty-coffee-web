@@ -1,0 +1,21 @@
+---
+// Lista de personas del brunch, cada una con sus opciones. La llena src/lib/brunch-comun.ts (crearSelector)
+// según el número de personas. La usan la tablet de la barra y la página del huésped.
+import { brunch } from '../data/brunch';
+---
+<div data-lista-personas></div>
+<template data-plantilla-persona>
+  <fieldset class="brunch-tarjeta brunch-persona">
+    <legend data-titulo></legend>
+    {brunch.categorias.map(cat => (
+      <fieldset class="brunch-categoria" data-categoria={cat.id}>
+        <legend>{cat.nombre}</legend>
+        <div class="brunch-opciones">
+          {cat.opciones.map(op => (
+            <label class="brunch-opcion"><input type="radio" value={op} required><span>{op}</span></label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+  </fieldset>
+</template>

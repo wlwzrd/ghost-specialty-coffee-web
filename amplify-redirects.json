@@ -4,6 +4,9 @@
   { "source": "/reposteria", "target": "/reposteria.html", "status": "200", "condition": null },
   { "source": "/cocina", "target": "/cocina.html", "status": "200", "condition": null },
   { "source": "/visitanos", "target": "/visitanos.html", "status": "200", "condition": null },
+  { "source": "/hotel/breakfast", "target": "/hotel/breakfast.html", "status": "200", "condition": null },
+  { "source": "/hotel/brunch", "target": "/hotel/brunch.html", "status": "200", "condition": null },
+  { "source": "/hotel/qr", "target": "/hotel/qr.html", "status": "200", "condition": null },
   { "source": "/cafes", "target": "/cafe", "status": "301", "condition": null },
   { "source": "/cafe-assets/<*>", "target": "/images/<*>", "status": "301", "condition": null },
   { "source": "/<*>", "target": "/404.html", "status": "404-200", "condition": null }
