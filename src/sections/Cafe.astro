@@ -9,6 +9,9 @@ import '../styles/cafes.css';
 const precio = (n: number) => `$${n.toLocaleString('es-CO')}`;
 ---
 <section class="section cafes" id="cafe" aria-labelledby="cafes-title" data-coverflow>
+  <div class="cafes-granos" aria-hidden="true">
+    {[1, 2, 3, 4, 5, 6, 7, 8].map(i => <img src={`/images/granos/grano-${i}.webp`} alt="" width="160" height="160" loading="lazy" decoding="async" data-grano>)}
+  </div>
   <div class="wrap cafes-grid">
     <div class="cafes-intro">
       <span class="overline">{cafesIntro.overline}</span>
@@ -43,6 +46,7 @@ const precio = (n: number) => `$${n.toLocaleString('es-CO')}`;
   </div>
 </section>
 <script>
-  import { initCoverflow } from '../lib/coverflow';
+  import { initCoverflow, initGranos } from '../lib/coverflow';
   initCoverflow();
+  initGranos();
 </script>

@@ -1,12 +1,26 @@
 /* Café para llevar: coverflow de bolsas. Colores y tipografía del Manual de Marca v3 (tokens.css). */
-.cafes{overflow:hidden}
+.cafes{overflow:hidden;position:relative;isolation:isolate}
+.cafes>.wrap{position:relative;z-index:1}
+
+/* Granos flotando (decorativos) */
+.cafes-granos{position:absolute;inset:0;z-index:0;pointer-events:none}
+.cafes-granos img{position:absolute;width:56px;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18));will-change:translate,rotate}
+.cafes-granos img:nth-child(1){top:6%;left:3%;width:64px}
+.cafes-granos img:nth-child(2){top:62%;left:6%;width:42px}
+.cafes-granos img:nth-child(3){top:84%;left:30%;width:52px}
+.cafes-granos img:nth-child(4){top:9%;left:46%;width:38px}
+.cafes-granos img:nth-child(5){top:4%;right:5%;width:58px}
+.cafes-granos img:nth-child(6){top:44%;right:2%;width:46px}
+.cafes-granos img:nth-child(7){top:80%;right:8%;width:66px}
+.cafes-granos img:nth-child(8){top:30%;left:40%;width:34px}
+@media(max-width:900px){.cafes-granos img{display:none}.cafes-granos img:nth-child(5){display:block;top:1.5%;right:4%;width:40px}.cafes-granos img:nth-child(6){display:block;top:38%;right:-8px;width:34px}.cafes-granos img:nth-child(2){display:block;top:36%;left:-10px;width:36px}}
 .cafes-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
 .cafes-intro p{color:var(--muted);margin:20px 0 0;max-width:30rem}
 
 /* Ficha */
 .cafe-tarjeta figure{position:relative;margin:0}
-.cafe-tarjeta img{aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:#ECEAE4;user-select:none}
-.cafe-edicion{position:absolute;top:12px;left:12px;background:var(--coral);color:#000;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;transition:opacity .3s}
+.cafe-tarjeta img{aspect-ratio:2/3;object-fit:contain;user-select:none;filter:drop-shadow(0 22px 22px rgba(0,0,0,.22))}
+.cafe-edicion{position:absolute;top:2%;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--coral);color:#000;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;transition:opacity .3s}
 .cafe-marca{display:block;margin-top:18px;color:var(--acento);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .cafe-tarjeta h3{margin:6px 0 0;font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.1}
 .cafe-notas{margin:8px 0 0;font-size:.95rem}
@@ -34,15 +48,14 @@
 .cafes--coverflow .cafes-pista:active{cursor:grabbing}
 .cafes--coverflow .cafe-tarjeta{grid-area:1/1;display:flex;flex-direction:column;align-items:center}
 .cafes--coverflow .cafe-bolsa{width:min(300px,56vw);transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s,filter .6s;will-change:transform}
-.cafes--coverflow .cafe-bolsa img{box-shadow:0 24px 40px -18px rgba(0,0,0,.45)}
 .cafes--coverflow .cafe-ficha{width:min(420px,100%);text-align:center;transition:opacity .35s .15s,transform .35s .15s}
 .cafes--coverflow .cafe-tarjeta dl{text-align:left}
 .cafes--coverflow .cafe-precio{justify-content:center}
 .cafes--coverflow [data-pos="0"]{z-index:3}
 .cafes--coverflow [data-pos="-1"],.cafes--coverflow [data-pos="1"]{z-index:2}
 .cafes--coverflow [data-pos="-2"],.cafes--coverflow [data-pos="2"]{z-index:1}
-.cafes--coverflow [data-pos="-1"] .cafe-bolsa{transform:translateX(-64%) scale(.74);filter:brightness(.9);cursor:pointer}
-.cafes--coverflow [data-pos="1"] .cafe-bolsa{transform:translateX(64%) scale(.74);filter:brightness(.9);cursor:pointer}
+.cafes--coverflow [data-pos="-1"] .cafe-bolsa{transform:translateX(-64%) scale(.74);filter:brightness(.94);cursor:pointer}
+.cafes--coverflow [data-pos="1"] .cafe-bolsa{transform:translateX(64%) scale(.74);filter:brightness(.94);cursor:pointer}
 .cafes--coverflow [data-pos="-2"] .cafe-bolsa{transform:translateX(-100%) scale(.5);opacity:0}
 .cafes--coverflow [data-pos="2"] .cafe-bolsa{transform:translateX(100%) scale(.5);opacity:0}
 .cafes--coverflow .cafe-tarjeta:not([data-pos="0"]) .cafe-ficha{opacity:0;transform:translateY(8px);visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s}

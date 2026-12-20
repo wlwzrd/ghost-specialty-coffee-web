@@ -47,3 +47,26 @@ export function initCoverflow(): void {
     pintar();
   });
 }
+
+// Granos flotando: se desplazan a distinta velocidad con el scroll (paralaje). Quietos con "reducir movimiento".
+export function initGranos(): void {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll<HTMLElement>('.cafes-granos').forEach(capa => {
+    const granos = [...capa.querySelectorAll<HTMLElement>('[data-grano]')];
+    const raiz = capa.parentElement!;
+    let pendiente = false;
+    const mover = () => {
+      pendiente = false;
+      const r = raiz.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = (innerHeight - r.top) / (innerHeight + r.height) - 0.5; // -0.5 a 0.5
+      granos.forEach((g, i) => {
+        const v = ((i % 4) + 1) * 60 * (i % 2 ? 1 : -1);
+        g.style.translate = `0 ${(p * v).toFixed(1)}px`;
+        g.style.rotate = `${(p * v * 0.4).toFixed(1)}deg`;
+      });
+    };
+    addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(mover); } }, { passive: true });
+    mover();
+  });
+}
