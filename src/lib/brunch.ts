@@ -1,19 +1,13 @@
-// Lógica del formulario de brunch (/hotel/breakfast): pasos, firma, envío al servidor y comprobante.
+// Tablet de la barra (/hotel/breakfast): pedidos desde las habitaciones, pasos, firma, envío y comprobante.
 // Todo el texto que escribe el huésped se pone con textContent (nunca como HTML).
 import { brunch } from '../data/brunch';
+import { $, el, crearSelector, primerError, resumen, llamarApi, mensajeRed, enHorario, textoHorario, type Pedido, type Persona, type Entrega } from './brunch-comun';
 
-const CLAVE_LOCAL = 'ghost-brunch-clave';
+export const CLAVE_LOCAL = 'ghost-brunch-clave';
+const CADA_SOLICITUDES_MS = 20_000;
 
-type Persona = Record<string, string>;
-interface Pedido { nombre: string; habitacion: string; mesa: string; personas: Persona[]; adiciones: string; observaciones: string }
 interface Sello { folio: string; registrado: string; texto: string; ip: string; navegador: string; dispositivo: string; ubicacion: string; huella: string }
-
-const $ = <T extends Element = HTMLElement>(raiz: ParentNode, sel: string) => raiz.querySelector(sel) as T;
-const el = (tag: string, texto?: string, clase?: string) => { const n = document.createElement(tag); if (texto != null) n.textContent = texto; if (clase) n.className = clase; return n; };
-
-function horaCali(fecha = new Date()) {
-  return Number(new Intl.DateTimeFormat('en-US', { timeZone: brunch.horario.zona, hour: 'numeric', hourCycle: 'h23' }).format(fecha));
-}
+interface Solicitud { id: string; habitacion: string; nombre: string; personas: Persona[]; adiciones: string; observaciones: string; entrega: Entrega; entregaTexto: string; hora: string; estado: 'pendiente' | 'preparando' }
 
 // Recuadro de firma con dedo, lápiz o mouse. Al confirmar queda bloqueado para que no se dañe.
 function crearFirma(lienzo: HTMLCanvasElement, alCambiar: () => void) {
@@ -72,33 +66,16 @@ function ubicacion(): Promise<{ lat: number; lon: number; precision: number } | 
   });
 }
 
-// Resumen del pedido (paso 2 y comprobante).
-function resumen(pedido: Pedido, tarifa: string) {
-  const frag = document.createDocumentFragment();
-  const datos = el('dl', undefined, 'brunch-datos');
-  const fila = (k: string, v: string) => { const d = el('div'); d.append(el('dt', k), el('dd', v)); datos.append(d); };
-  fila('Responsable', pedido.nombre);
-  fila('Habitación', pedido.habitacion);
-  if (pedido.mesa) fila('Mesa', pedido.mesa);
-  fila('Personas', String(pedido.personas.length));
-  frag.append(datos);
-
-  const tabla = el('table', undefined, 'brunch-tabla');
-  const cab = el('tr'); cab.append(el('th', 'Persona'), ...brunch.categorias.map(c => el('th', c.nombre)));
-  const thead = el('thead'); thead.append(cab);
-  const tbody = el('tbody');
-  pedido.personas.forEach((p, i) => { const tr = el('tr'); tr.append(el('td', String(i + 1)), ...brunch.categorias.map(c => el('td', p[c.id]))); tbody.append(tr); });
-  tabla.append(thead, tbody);
-  const envoltura = el('div', undefined, 'brunch-tabla-envoltura'); envoltura.append(tabla);
-  frag.append(envoltura, el('p', brunch.incluye, 'brunch-ayuda'));
-
-  for (const [k, v] of [['Adiciones', pedido.adiciones], ['Observaciones y solicitudes especiales', pedido.observaciones]] as const) {
-    if (!v) continue;
-    frag.append(el('h3', k, 'brunch-etiqueta'), el('p', v, 'brunch-texto-libre'));
-  }
-  const total = el('p', undefined, 'brunch-total'); total.append(el('span', brunch.tarifaTexto), el('strong', tarifa));
-  frag.append(total);
-  return frag;
+// Pitido corto cuando llega un pedido nuevo de una habitación (la tablet ya tuvo interacción, así que el navegador lo permite).
+let audio: AudioContext | null = null;
+function pitido() {
+  try {
+    audio ??= new AudioContext();
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = 880; g.gain.setValueAtTime(0.0001, audio.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.25, audio.currentTime + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.5);
+    o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.5);
+  } catch { /* sin sonido */ }
 }
 
 export function initBrunch() {
@@ -107,101 +84,155 @@ export function initBrunch() {
   const api = raiz.dataset.api || '';
   const tarifa = raiz.dataset.tarifa || '';
   const demo = !api;
+  const clave = () => localStorage.getItem(CLAVE_LOCAL) || '';
   const pasos = [...raiz.querySelectorAll<HTMLElement>('[data-paso]')];
+  let pasoActual = '';
   const ir = (nombre: string, foco?: HTMLElement) => {
+    pasoActual = nombre;
     for (const p of pasos) p.hidden = p.dataset.paso !== nombre;
     window.scrollTo({ top: 0 });
     foco?.focus();
+    if (nombre === 'pedido') cargarSolicitudes();
   };
+  const desactivado = () => { localStorage.removeItem(CLAVE_LOCAL); ir('activar', $(raiz, '#clave')); };
 
   // ---- Activación ----
   const formActivar = $<HTMLFormElement>(raiz, '[data-form-activar]');
   const estadoActivar = $(raiz, '[data-estado-activar]');
   formActivar.addEventListener('submit', async e => {
     e.preventDefault();
-    const clave = ($<HTMLInputElement>(formActivar, '#clave')).value.trim();
+    const valor = ($<HTMLInputElement>(formActivar, '#clave')).value.trim();
     const boton = $<HTMLButtonElement>(formActivar, 'button');
     boton.disabled = true; estadoActivar.textContent = 'Comprobando…'; estadoActivar.className = 'brunch-aviso';
     try {
-      const r = await fetch(`${api}/activar`, { method: 'POST', headers: { authorization: `Bearer ${clave}` } });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(j.error || 'No se pudo activar.');
-      localStorage.setItem(CLAVE_LOCAL, clave);
+      const r = await llamarApi(api, '/activar', {}, valor);
+      if (!r.ok) throw new Error(r.json.error || 'No se pudo activar.');
+      localStorage.setItem(CLAVE_LOCAL, valor);
       formActivar.reset(); estadoActivar.textContent = '';
       ubicacion(); // pide el permiso de ubicación una vez, con el personal presente
       ir('pedido', $(raiz, '#nombre'));
     } catch (err) {
-      estadoActivar.textContent = err instanceof TypeError ? 'Sin conexión con el servidor. Revisa el internet.' : (err as Error).message;
+      estadoActivar.textContent = mensajeRed(err);
       estadoActivar.className = 'brunch-aviso brunch-aviso--error';
     } finally { boton.disabled = false; }
   });
 
   // ---- Paso 1: pedido ----
   const form = $<HTMLFormElement>(raiz, '[data-paso="pedido"]');
-  const lista = $(raiz, '[data-lista-personas]');
-  const plantilla = $<HTMLTemplateElement>(raiz, '[data-plantilla-persona]');
-  const inputPersonas = $<HTMLInputElement>(form, '#personas');
+  const selector = crearSelector(form);
   const errorPedido = $(form, '[data-error-pedido]');
   const avisoHorario = $(form, '[data-horario]');
-
-  const pintarPersonas = () => {
-    const n = Math.max(1, Math.min(brunch.maxPersonas, Math.floor(Number(inputPersonas.value)) || 1));
-    while (lista.children.length < n) {
-      const i = lista.children.length;
-      const nodo = plantilla.content.firstElementChild!.cloneNode(true) as HTMLElement;
-      $(nodo, '[data-titulo]').textContent = `Persona ${i + 1}`;
-      nodo.querySelectorAll<HTMLElement>('[data-categoria]').forEach(cat => {
-        cat.querySelectorAll<HTMLInputElement>('input').forEach(r => { r.name = `p${i}-${cat.dataset.categoria}`; });
-      });
-      lista.append(nodo);
-    }
-    while (lista.children.length > n) lista.lastElementChild!.remove();
-  };
-  const cambiarPersonas = (delta: number) => {
-    inputPersonas.value = String(Math.max(1, Math.min(brunch.maxPersonas, (Number(inputPersonas.value) || 1) + delta)));
-    pintarPersonas();
-  };
-  $(form, '[data-menos]').addEventListener('click', () => cambiarPersonas(-1));
-  $(form, '[data-mas]').addEventListener('click', () => cambiarPersonas(1));
-  inputPersonas.addEventListener('input', () => { if (inputPersonas.value !== '') pintarPersonas(); });
-  inputPersonas.addEventListener('change', () => cambiarPersonas(0));
+  const avisoSolicitud = $(form, '[data-desde-solicitud]');
+  let solicitudActual: Solicitud | null = null;
 
   const revisarHorario = () => {
-    const h = horaCali();
-    const abierto = h >= brunch.horario.desde && h < brunch.horario.hasta;
-    avisoHorario.textContent = demo
-      ? 'Modo de prueba: el servidor aún no está conectado. No se guarda ni se envía nada.'
-      : abierto ? '' : `El brunch se pide de ${brunch.horario.desde}:00 a ${brunch.horario.hasta}:00 (hora de Cali).`;
+    const abierto = enHorario();
+    avisoHorario.textContent = demo ? 'Modo de prueba: el servidor aún no está conectado. No se guarda ni se envía nada.' : abierto ? '' : textoHorario;
     avisoHorario.className = demo || !abierto ? 'brunch-aviso brunch-aviso--alerta' : 'brunch-aviso';
   };
-
-  const leerPedido = (): Pedido => {
-    const v = (id: string) => ($<HTMLInputElement>(form, `#${id}`)).value.trim();
-    const personas = [...lista.children].map((nodo, i) => Object.fromEntries(brunch.categorias.map(c => [c.id,
-      (nodo.querySelector<HTMLInputElement>(`input[name="p${i}-${c.id}"]:checked`)?.value) ?? '']))) as Persona[];
-    return { nombre: v('nombre').replace(/\s+/g, ' '), habitacion: v('habitacion'), mesa: v('mesa'), personas, adiciones: v('adiciones'), observaciones: v('observaciones') };
+  const campo = (id: string) => $<HTMLInputElement>(form, `#${id}`);
+  const leerPedido = (): Pedido => ({
+    nombre: campo('nombre').value.trim().replace(/\s+/g, ' '), habitacion: campo('habitacion').value.trim(), mesa: campo('mesa').value.trim(),
+    entrega: solicitudActual?.entrega ?? '', personas: selector.leer(), adiciones: campo('adiciones').value.trim(), observaciones: campo('observaciones').value.trim(),
+  });
+  const usarSolicitud = (s: Solicitud | null) => {
+    solicitudActual = s;
+    avisoSolicitud.hidden = !s;
+    $(avisoSolicitud, '[data-desde-solicitud-texto]').textContent = s ? `Entregando el pedido de la habitación ${s.habitacion} (${s.entregaTexto.toLowerCase()}). Revisa con el huésped y pasa a la firma.` : '';
   };
+  const limpiarFormulario = () => { form.reset(); selector.reiniciar(); usarSolicitud(null); errorPedido.textContent = ''; };
+  $(form, '[data-quitar-solicitud]').addEventListener('click', () => { limpiarFormulario(); campo('nombre').focus(); });
 
   let pedido: Pedido | null = null;
-  form.addEventListener('submit', e => {
-    e.preventDefault();
+  const revisar = () => {
     errorPedido.textContent = '';
-    // Primer campo inválido: los de datos y luego cada persona.
-    const invalido = [...form.querySelectorAll<HTMLInputElement>('input, textarea')].find(i => !i.checkValidity());
-    if (invalido) {
-      const persona = invalido.closest('.brunch-persona')?.querySelector('[data-titulo]')?.textContent;
-      const cat = invalido.closest('[data-categoria]')?.querySelector('legend')?.textContent;
-      errorPedido.textContent = persona && cat ? `Falta escoger ${cat.toLowerCase()} para la ${persona.toLowerCase()}.`
-        : invalido.id === 'habitacion' ? `Revisa la habitación (${brunch.habitacion.ayuda}).`
-        : `Revisa el campo "${form.querySelector(`label[for="${invalido.id}"]`)?.textContent?.replace(' *', '') ?? ''}".`;
-      invalido.focus();
-      return;
-    }
+    const error = primerError(form);
+    if (error) { errorPedido.textContent = error.mensaje; error.campo.focus(); return; }
     pedido = leerPedido();
     $(raiz, '[data-resumen]').replaceChildren(resumen(pedido, tarifa));
     firma.borrar(); errorFirma.textContent = '';
     ir('firma', $(raiz, '#t-firma'));
-  });
+  };
+  form.addEventListener('submit', e => { e.preventDefault(); revisar(); });
+
+  // ---- Pedidos desde las habitaciones ----
+  const panel = $(form, '[data-solicitudes]');
+  const listaSol = $(panel, '[data-lista-sol]');
+  const estadoSol = $(panel, '[data-estado-sol]');
+  const contadorSol = $(panel, '[data-contador-sol]');
+  panel.hidden = demo;
+  const vistas = new Set<string>();
+  let primeraCarga = true, cargando = false, temporizador = 0;
+
+  const tarjeta = (s: Solicitud) => {
+    const li = el('li', undefined, `brunch-sol brunch-sol--${s.estado}`);
+    const cab = el('div', undefined, 'brunch-sol-cabecera');
+    cab.append(el('strong', `Habitación ${s.habitacion}`), el('span', `${s.hora} · ${s.entregaTexto}`), el('span', s.estado === 'preparando' ? 'En preparación' : 'Nuevo', 'brunch-sol-estado'));
+    const detalle = el('p', `${s.nombre} · ${s.personas.length} ${s.personas.length === 1 ? 'persona' : 'personas'}`);
+    const opciones = el('ol', undefined, 'brunch-sol-opciones');
+    s.personas.forEach(p => opciones.append(el('li', brunch.categorias.map(c => p[c.id]).join(' · '))));
+    li.append(cab, detalle, opciones);
+    if (s.adiciones) li.append(el('p', `Adiciones: ${s.adiciones}`, 'brunch-texto-libre'));
+    if (s.observaciones) li.append(el('p', `Observaciones: ${s.observaciones}`, 'brunch-texto-libre'));
+    const acciones = el('div', undefined, 'brunch-acciones');
+    const boton = (texto: string, clase: string, fn: (b: HTMLButtonElement) => void) => { const b = el('button', texto, clase) as HTMLButtonElement; b.type = 'button'; b.addEventListener('click', () => fn(b)); return b; };
+    const anular = boton('Anular', 'brunch-boton brunch-boton--sec brunch-boton--chico', async b => {
+      // Primer toque pide confirmar; el segundo anula.
+      if (b.dataset.confirmar !== '1') { b.dataset.confirmar = '1'; b.textContent = 'Sí, anular sin cargo'; return; }
+      await accion(s.id, 'anular', b);
+    });
+    if (s.estado === 'pendiente') acciones.append(boton('Preparando', 'brunch-boton brunch-boton--sec brunch-boton--chico', b => accion(s.id, 'preparar', b)));
+    acciones.append(anular, boton('Entregar y firmar', 'brunch-boton brunch-boton--chico', () => {
+      limpiarFormulario();
+      campo('nombre').value = s.nombre; campo('habitacion').value = s.habitacion;
+      campo('adiciones').value = s.adiciones; campo('observaciones').value = s.observaciones;
+      selector.cargar(s.personas);
+      usarSolicitud(s);
+      revisar();
+    }));
+    li.append(acciones);
+    return li;
+  };
+
+  async function accion(id: string, que: 'preparar' | 'anular', b: HTMLButtonElement) {
+    b.disabled = true;
+    try {
+      const r = await llamarApi(api, '/barra/solicitud', { id, accion: que }, clave());
+      if (r.status === 401) return desactivado();
+      if (!r.ok) throw new Error(r.json.error);
+      if (solicitudActual?.id === id && que === 'anular') limpiarFormulario();
+    } catch (err) { estadoSol.textContent = mensajeRed(err); }
+    await cargarSolicitudes();
+  }
+
+  async function cargarSolicitudes() {
+    clearTimeout(temporizador);
+    if (demo || pasoActual !== 'pedido' || !clave() || cargando) return;
+    cargando = true;
+    try {
+      const r = await llamarApi<{ solicitudes: Solicitud[] }>(api, '/barra/solicitudes', {}, clave());
+      if (r.status === 401) return desactivado();
+      if (!r.ok) throw new Error(r.json.error);
+      const lista = r.json.solicitudes;
+      const nuevas = lista.filter(s => !vistas.has(s.id));
+      nuevas.forEach(s => vistas.add(s.id));
+      if (nuevas.length && !primeraCarga) pitido();
+      primeraCarga = false;
+      listaSol.replaceChildren(...lista.map(tarjeta));
+      contadorSol.textContent = lista.length ? String(lista.length) : '';
+      estadoSol.textContent = lista.length ? '' : 'No hay pedidos pendientes de las habitaciones.';
+      estadoSol.className = 'brunch-aviso brunch-aviso--suave';
+      document.title = `${lista.length ? `(${lista.length}) ` : ''}Brunch del hotel · Ghost Specialty Coffee`;
+    } catch (err) {
+      estadoSol.textContent = mensajeRed(err, 'No se pudieron cargar los pedidos de las habitaciones.');
+      estadoSol.className = 'brunch-aviso brunch-aviso--error';
+    } finally {
+      cargando = false;
+      temporizador = window.setTimeout(cargarSolicitudes, CADA_SOLICITUDES_MS);
+    }
+  }
+  $(panel, '[data-actualizar-sol]').addEventListener('click', cargarSolicitudes);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) cargarSolicitudes(); });
 
   // ---- Paso 2: firma y autorización ----
   const pasoFirma = $(raiz, '[data-paso="firma"]');
@@ -222,7 +253,7 @@ export function initBrunch() {
   $(pasoFirma, '[data-borrar]').addEventListener('click', () => firma.borrar());
   confirmar.addEventListener('click', () => { if (!firma.vacia) firma.bloquear(); });
   acepta.addEventListener('change', sincronizar);
-  $(pasoFirma, '[data-volver]').addEventListener('click', () => ir('pedido', $(raiz, '#nombre')));
+  $(pasoFirma, '[data-volver]').addEventListener('click', () => ir('pedido', campo('nombre')));
 
   let pdf: Blob | null = null;
   let folio = '';
@@ -237,23 +268,17 @@ export function initBrunch() {
         sello = { folio: 'DEMO', registrado: ahora.toISOString(), texto: new Intl.DateTimeFormat('es-CO', { timeZone: brunch.horario.zona, dateStyle: 'long', timeStyle: 'short' }).format(ahora), ip: '(se registra en el servidor)', navegador: navigator.userAgent, dispositivo: 'Modo de prueba', ubicacion: '(se registra en el servidor)', huella: '(la calcula el servidor)' };
         pdf = null;
       } else {
-        const clave = localStorage.getItem(CLAVE_LOCAL) || '';
         const gps = await ubicacion();
-        const r = await fetch(`${api}/pedidos`, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json', authorization: `Bearer ${clave}` },
-          body: JSON.stringify({ ...pedido, acepta: true, firma: imagen.toDataURL('image/png'), gps }),
-        });
-        const j = await r.json().catch(() => ({}));
+        const r = await llamarApi(api, '/pedidos', { ...pedido, acepta: true, firma: imagen.toDataURL('image/png'), gps, solicitud: solicitudActual?.id }, clave());
         if (r.status === 401) { localStorage.removeItem(CLAVE_LOCAL); throw new Error('Este dispositivo ya no está activado. Pide la clave al administrador de Ghost.'); }
-        if (!r.ok) throw new Error(j.error || 'No se pudo registrar el pedido.');
-        sello = j.sello; correo = j.correo;
-        pdf = new Blob([Uint8Array.from(atob(j.pdf), c => c.charCodeAt(0))], { type: 'application/pdf' });
+        if (!r.ok) throw new Error(r.json.error || 'No se pudo registrar el pedido.');
+        sello = r.json.sello; correo = r.json.correo;
+        pdf = new Blob([Uint8Array.from(atob(r.json.pdf), c => c.charCodeAt(0))], { type: 'application/pdf' });
       }
       folio = sello.folio;
       mostrarComprobante(pedido, sello, imagen, correo);
     } catch (err) {
-      errorFirma.textContent = err instanceof TypeError ? 'Sin conexión con el servidor. Revisa el internet e inténtalo de nuevo.' : (err as Error).message;
+      errorFirma.textContent = mensajeRed(err);
     } finally {
       finalizar.textContent = 'Aceptar y finalizar';
       sincronizar();
@@ -265,7 +290,7 @@ export function initBrunch() {
   function mostrarComprobante(p: Pedido, sello: Sello, imagen: HTMLCanvasElement, correo: string) {
     $(pasoDoc, '[data-folio]').textContent = `Folio ${sello.folio}`;
     $(pasoDoc, '[data-fecha]').textContent = `Preparado y servido por Ghost Specialty Coffee · ${sello.texto}`;
-    $(pasoDoc, '[data-resumen-final]').replaceChildren(resumen(p, tarifa), el('p', `El huésped confirmó la solicitud y autorizó el tratamiento de datos.`, 'brunch-ayuda'));
+    $(pasoDoc, '[data-resumen-final]').replaceChildren(resumen(p, tarifa), el('p', 'El huésped confirmó la solicitud y autorizó el tratamiento de datos.', 'brunch-ayuda'));
     const destino = $<HTMLCanvasElement>(pasoDoc, '[data-firma-final]');
     const ctx = destino.getContext('2d')!; ctx.clearRect(0, 0, destino.width, destino.height); ctx.drawImage(imagen, 0, 0);
     $(pasoDoc, '[data-firmante]').textContent = `Firma del huésped · ${p.nombre}`;
@@ -292,15 +317,14 @@ export function initBrunch() {
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
   });
   $(pasoDoc, '[data-nuevo]').addEventListener('click', () => {
-    form.reset(); inputPersonas.value = '1'; lista.replaceChildren(); pintarPersonas();
+    limpiarFormulario();
     pedido = null; pdf = null; folio = ''; firma.borrar();
     revisarHorario();
-    ir('pedido', $(raiz, '#nombre'));
+    ir('pedido', campo('nombre'));
   });
 
   // ---- Inicio ----
-  pintarPersonas();
   revisarHorario();
-  if (!demo && !localStorage.getItem(CLAVE_LOCAL)) ir('activar', $(raiz, '#clave'));
+  if (!demo && !clave()) ir('activar', $(raiz, '#clave'));
   else ir('pedido');
 }

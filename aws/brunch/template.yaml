@@ -18,6 +18,11 @@ Parameters:
     Type: String
     NoEcho: true
     Description: 'Dispositivos de la barra, "Nombre:clave" separados por comas (claves de 24+ caracteres)'
+  RoomSecret:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+    Description: Secreto para los códigos de los QR de las habitaciones (32+ caracteres). Si lo cambias, hay que reimprimir los QR.
   MailFrom:
     Type: String
     Description: Remitente verificado en Amazon SES, p. ej. brunch@ghostcoffee.com.co
@@ -32,8 +37,16 @@ Resources:
     UpdateReplacePolicy: Retain
     Properties:
       BillingMode: PAY_PER_REQUEST
-      AttributeDefinitions: [{ AttributeName: pk, AttributeType: S }]
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: cola, AttributeType: S }
+        - { AttributeName: creada, AttributeType: S }
       KeySchema: [{ AttributeName: pk, KeyType: HASH }]
+      # Solicitudes de los huéspedes todavía abiertas (solo las que tienen el atributo cola).
+      GlobalSecondaryIndexes:
+        - IndexName: Abiertas
+          KeySchema: [{ AttributeName: cola, KeyType: HASH }, { AttributeName: creada, KeyType: RANGE }]
+          Projection: { ProjectionType: ALL }
       TimeToLiveSpecification: { AttributeName: vence, Enabled: true }
       PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
       SSESpecification: { SSEEnabled: true }
@@ -68,6 +81,7 @@ Resources:
           TABLE_NAME: !Ref Pedidos
           BUCKET_NAME: !Ref Comprobantes
           DEVICE_KEYS: !Ref DeviceKeys
+          ROOM_SECRET: !Ref RoomSecret
           MAIL_FROM: !Ref MailFrom
           MAIL_TO: !Ref MailTo
       Policies:

@@ -3,6 +3,8 @@
 // Paso 1: datos y opciones por persona. Paso 2: resumen, firma y autorización. Paso 3: comprobante (PDF por correo).
 // El servidor está en aws/brunch/; su URL llega en la variable PUBLIC_BRUNCH_API al construir la web.
 import BaseLayout from '../../components/BaseLayout.astro';
+import BrunchPersonas from '../../components/BrunchPersonas.astro';
+import BrunchContador from '../../components/BrunchContador.astro';
 import { brunch, pesos } from '../../data/brunch';
 import '../../styles/brunch.css';
 
@@ -39,6 +41,20 @@ const api = (import.meta.env.PUBLIC_BRUNCH_API ?? '').replace(/\/+$/, '');
       <p class="brunch-ayuda">{brunch.incluye} <strong>{brunch.tarifaTexto}: {pesos(brunch.tarifaPedido)}</strong></p>
       <p class="brunch-aviso" data-horario role="status"></p>
 
+      <section class="brunch-solicitudes" data-solicitudes hidden aria-labelledby="t-solicitudes">
+        <div class="brunch-solicitudes-cabecera">
+          <h2 id="t-solicitudes" class="brunch-subtitulo">Pedidos desde las habitaciones <span class="brunch-contador-sol" data-contador-sol></span></h2>
+          <button type="button" class="brunch-boton brunch-boton--sec brunch-boton--chico" data-actualizar-sol>Actualizar</button>
+        </div>
+        <p class="brunch-aviso" data-estado-sol role="status"></p>
+        <ul class="brunch-lista-sol" data-lista-sol></ul>
+      </section>
+
+      <p class="brunch-aviso brunch-aviso--info" data-desde-solicitud hidden>
+        <span data-desde-solicitud-texto></span>
+        <button type="button" class="brunch-enlace" data-quitar-solicitud>Tomar un pedido nuevo</button>
+      </p>
+
       <fieldset class="brunch-tarjeta">
         <legend>Datos del responsable</legend>
         <div class="brunch-campos">
@@ -56,17 +72,12 @@ const api = (import.meta.env.PUBLIC_BRUNCH_API ?? '').replace(/\/+$/, '');
             <input id="mesa" name="mesa" maxlength="30" autocomplete="off">
           </div>
           <div class="brunch-campo">
-            <label for="personas">Número de personas *</label>
-            <div class="brunch-contador">
-              <button type="button" class="brunch-boton brunch-boton--sec" data-menos aria-label="Una persona menos">−</button>
-              <input id="personas" name="personas" type="number" inputmode="numeric" min="1" max={brunch.maxPersonas} value="1" required>
-              <button type="button" class="brunch-boton brunch-boton--sec" data-mas aria-label="Una persona más">+</button>
-            </div>
+            <BrunchContador />
           </div>
         </div>
       </fieldset>
 
-      <div data-lista-personas></div>
+      <BrunchPersonas />
 
       <fieldset class="brunch-tarjeta">
         <legend>Adiciones y observaciones</legend>
@@ -80,23 +91,9 @@ const api = (import.meta.env.PUBLIC_BRUNCH_API ?? '').replace(/\/+$/, '');
       <div class="brunch-acciones">
         <button type="submit" class="brunch-boton">Revisar desayuno</button>
       </div>
+      <p class="brunch-pie-barra"><a href="/hotel/qr">Imprimir los QR de las habitaciones</a></p>
     </form>
 
-    <template data-plantilla-persona>
-      <fieldset class="brunch-tarjeta brunch-persona">
-        <legend data-titulo></legend>
-        {brunch.categorias.map(cat => (
-          <fieldset class="brunch-categoria" data-categoria={cat.id}>
-            <legend>{cat.nombre}</legend>
-            <div class="brunch-opciones">
-              {cat.opciones.map(op => (
-                <label class="brunch-opcion"><input type="radio" value={op} required><span>{op}</span></label>
-              ))}
-            </div>
-          </fieldset>
-        ))}
-      </fieldset>
-    </template>
 
     <!-- Paso 2 -->
     <section class="brunch-paso" data-paso="firma" hidden aria-labelledby="t-firma">

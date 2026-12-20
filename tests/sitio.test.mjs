@@ -99,3 +99,16 @@ test('el formulario de brunch del hotel existe, no se indexa y tiene sus tres pa
   assert.ok(reglas.some(r => r.source === '/hotel/breakfast' && r.target === '/hotel/breakfast.html' && r.status === '200'));
   assert.match(readFileSync(new URL('../customHttp.yml', import.meta.url), 'utf8'), /connect-src 'self' https:\/\/\*\.on\.aws/);
 });
+
+test('la página del huésped y la hoja de QR existen y no se indexan', () => {
+  const reglas = JSON.parse(readFileSync(new URL('../amplify-redirects.json', import.meta.url), 'utf8'));
+  for (const pagina of ['brunch', 'qr']) {
+    const html = leer(join(dist, 'hotel', `${pagina}.html`));
+    assert.match(html, /<meta name="robots" content="noindex, nofollow">/, `${pagina}: noindex`);
+    assert.ok(reglas.some(r => r.source === `/hotel/${pagina}` && r.target === `/hotel/${pagina}.html` && r.status === '200'), `falta la regla de /hotel/${pagina}`);
+  }
+  const huesped = leer(join(dist, 'hotel', 'brunch.html'));
+  for (const texto of ['Llevar a la habitación', 'Comer en Ghost', 'Enviar pedido']) assert.ok(huesped.includes(texto), `falta "${texto}"`);
+  assert.doesNotMatch(huesped, /data-lienzo/, 'el huésped no firma en su celular');
+  assert.match(leer(join(dist, 'hotel', 'breakfast.html')), /data-solicitudes/);
+});

@@ -83,3 +83,46 @@
 
 @media(max-width:600px){.brunch-campos{grid-template-columns:1fr 1fr}.brunch-campo:last-child{grid-column:1/-1}.brunch-acciones .brunch-boton{flex:1}}
 @media print{.brunch-cabecera,.brunch-no-imprimir{display:none !important}.brunch{width:100%;padding:0}.brunch-documento{border:0;box-shadow:none;padding:0}}
+
+/* Pedidos desde las habitaciones (tablet de la barra) */
+.brunch-solicitudes{background:var(--white);border:2px solid var(--acento);border-radius:14px;padding:14px 16px;margin:0 0 18px}
+.brunch-solicitudes-cabecera{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brunch-solicitudes-cabecera h2{margin:0}
+.brunch-contador-sol:not(:empty){display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;padding:0 .4em;border-radius:999px;background:var(--coral);color:#000000;font-size:.85em;margin-left:6px}
+.brunch-boton--chico{min-height:44px;padding:8px 16px;font-size:.92rem}
+.brunch-lista-sol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.brunch-sol{border:1px solid var(--rule);border-left:6px solid var(--coral);border-radius:10px;padding:12px 14px;background:var(--paper)}
+.brunch-sol--preparando{border-left-color:var(--citrico)}
+.brunch-sol-cabecera{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.brunch-sol-cabecera strong{font-size:1.15rem}
+.brunch-sol-cabecera span{color:var(--muted);font-size:.9rem}
+.brunch-sol-estado{margin-left:auto;font-weight:bold;color:var(--ink) !important}
+.brunch-sol p{margin:6px 0 0}
+.brunch-sol-opciones{margin:6px 0 0;padding-left:1.4em}
+.brunch-sol .brunch-acciones{margin-top:10px}
+.brunch-aviso--suave{color:var(--muted);font-weight:normal}
+.brunch-aviso--info{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#E8ECFB;padding:10px 14px;border-radius:10px}
+.brunch-aviso--info[hidden]{display:none}
+.brunch-enlace{font:inherit;background:none;border:0;padding:0;color:var(--acento);text-decoration:underline;cursor:pointer;font-weight:bold}
+.brunch-pie-barra{margin-top:28px;font-size:.85rem;color:var(--muted)}
+
+/* Página del huésped */
+.brunch-etiqueta-hab{display:inline-block;background:var(--ink);color:var(--white);font-weight:bold;font-size:.85rem;padding:5px 12px;border-radius:999px}
+.brunch-entregas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.brunch-opcion--grande span{justify-content:center;min-height:60px;border-radius:12px;text-align:center}
+.brunch-estado{font-size:1.15rem;font-weight:bold;padding:14px 16px;border-radius:12px;background:var(--white);border:1px solid var(--rule);margin:6px 0 16px}
+.brunch-estado--pendiente,.brunch-estado--preparando{background:var(--citrico);border-color:var(--citrico);color:#000000}
+.brunch-estado--entregada{background:var(--acento);border-color:var(--acento);color:var(--white)}
+.brunch-estado:empty{display:none}
+
+/* Hoja de QR */
+.brunch--ancho{width:min(1100px,94%)}
+.brunch-qr-hoja{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:20px}
+.brunch-qr{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--white);border:1px dashed #8A867E;border-radius:10px;padding:16px;break-inside:avoid}
+.brunch-qr img{width:56px;height:56px}
+.brunch-qr canvas{width:180px;height:180px;image-rendering:pixelated}
+.brunch-qr-titulo{font-weight:bold;font-size:1.2rem;margin:8px 0 4px}
+.brunch-qr-hab{font-weight:bold;font-size:1.05rem;margin-top:4px}
+.brunch-qr-texto{font-size:.78rem;color:var(--muted);margin-top:4px}
+@media(max-width:420px){.brunch-entregas{grid-template-columns:1fr}}
+@media print{body{background:#FFFFFF}.brunch-qr-hoja{grid-template-columns:repeat(3,1fr);gap:8mm;margin:0}.brunch-qr{border-color:#999999}}

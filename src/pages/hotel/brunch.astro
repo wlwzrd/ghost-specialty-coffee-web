@@ -1,0 +1,90 @@
+---
+// Página del huésped: pide el brunch desde su habitación con el QR del cuarto (?h=habitación&c=código).
+// No firma aquí: Ghost le pide la firma al entregar, en la tablet de la barra (/hotel/breakfast).
+import BaseLayout from '../../components/BaseLayout.astro';
+import BrunchPersonas from '../../components/BrunchPersonas.astro';
+import BrunchContador from '../../components/BrunchContador.astro';
+import { brunch, pesos } from '../../data/brunch';
+import '../../styles/brunch.css';
+
+const api = (import.meta.env.PUBLIC_BRUNCH_API ?? '').replace(/\/+$/, '');
+---
+<BaseLayout titulo="Pide tu brunch · Ghost Specialty Coffee" noindex>
+  <header class="brunch-cabecera">
+    <img src="/images/ghost-firma.jpg" width="64" height="64" alt="Ghost Specialty Coffee">
+    <div>
+      <strong>{brunch.hotel}</strong>
+      <span>{brunch.ciudad}</span>
+    </div>
+  </header>
+
+  <main class="brunch" id="contenido" data-huesped data-api={api} data-tarifa={pesos(brunch.tarifaPedido)}>
+    <noscript><p class="brunch-aviso brunch-aviso--error">Esta página necesita JavaScript.</p></noscript>
+
+    <section class="brunch-paso" data-paso="sin-enlace" hidden aria-labelledby="t-sin-enlace">
+      <h1 id="t-sin-enlace">Pide tu brunch</h1>
+      <p class="brunch-aviso brunch-aviso--alerta">Para pedir, escanea el código QR que está en tu habitación.</p>
+    </section>
+
+    <form class="brunch-paso" data-paso="pedido" hidden novalidate aria-labelledby="t-pedido">
+      <span class="brunch-etiqueta-hab" data-etiqueta-hab></span>
+      <h1 id="t-pedido">Pide tu brunch</h1>
+      <p class="brunch-ayuda">Preparado por Ghost Specialty Coffee, en el primer piso del hotel. {brunch.incluye} <strong>{brunch.tarifaTexto}: {pesos(brunch.tarifaPedido)}</strong>, que se carga a tu habitación.</p>
+      <p class="brunch-aviso" data-horario role="status"></p>
+
+      <fieldset class="brunch-tarjeta">
+        <legend>Tus datos</legend>
+        <div class="brunch-campos">
+          <div class="brunch-campo brunch-campo--ancho">
+            <label for="nombre">Nombre del responsable *</label>
+            <input id="nombre" name="nombre" required minlength="2" maxlength="120" autocomplete="name">
+          </div>
+          <div class="brunch-campo brunch-campo--ancho">
+            <BrunchContador />
+          </div>
+        </div>
+      </fieldset>
+
+      <BrunchPersonas />
+
+      <fieldset class="brunch-tarjeta">
+        <legend>¿Dónde lo quieres?</legend>
+        <div class="brunch-entregas">
+          {Object.entries(brunch.entregas).map(([valor, texto]) => (
+            <label class="brunch-opcion brunch-opcion--grande"><input type="radio" name="entrega" value={valor} required><span>{texto}</span></label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="brunch-tarjeta">
+        <legend>Adiciones y observaciones</legend>
+        <label for="adiciones">Adiciones</label>
+        <textarea id="adiciones" name="adiciones" maxlength="1000" rows="2"></textarea>
+        <label for="observaciones">Observaciones o solicitudes especiales</label>
+        <textarea id="observaciones" name="observaciones" maxlength="2000" rows="3"></textarea>
+      </fieldset>
+
+      <p class="brunch-ayuda">Al recibir tu brunch te pediremos firmar el comprobante en la tablet de Ghost.</p>
+      <p class="brunch-aviso brunch-aviso--error" data-error role="alert"></p>
+      <div class="brunch-acciones">
+        <button type="submit" class="brunch-boton">Enviar pedido</button>
+      </div>
+    </form>
+
+    <section class="brunch-paso" data-paso="enviado" hidden aria-labelledby="t-enviado">
+      <span class="brunch-etiqueta-hab" data-etiqueta-hab></span>
+      <h1 id="t-enviado" tabindex="-1">Pedido recibido</h1>
+      <p class="brunch-estado" data-estado role="status"></p>
+      <div class="brunch-tarjeta" data-resumen></div>
+      <p class="brunch-ayuda">Al entregarte el brunch te pediremos la firma. Si necesitas cambiar algo, díselo a quien te lo entregue.</p>
+      <div class="brunch-acciones">
+        <button type="button" class="brunch-boton brunch-boton--sec" data-actualizar>Actualizar estado</button>
+        <button type="button" class="brunch-boton" data-otro hidden>Hacer otro pedido</button>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+<script>
+  import { initHuesped } from '../../lib/brunch-huesped';
+  initHuesped();
+</script>

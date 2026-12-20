@@ -1,0 +1,41 @@
+---
+// Hoja para imprimir los QR de las habitaciones. Solo funciona en un dispositivo de la barra ya activado,
+// porque los códigos los da el servidor con la clave del dispositivo.
+import BaseLayout from '../../components/BaseLayout.astro';
+import { brunch } from '../../data/brunch';
+import '../../styles/brunch.css';
+
+const api = (import.meta.env.PUBLIC_BRUNCH_API ?? '').replace(/\/+$/, '');
+---
+<BaseLayout titulo="QR de las habitaciones · Ghost Specialty Coffee" noindex>
+  <main class="brunch brunch--ancho" id="contenido" data-qr data-api={api}>
+    <section class="brunch-no-imprimir">
+      <h1>QR de las habitaciones</h1>
+      <p class="brunch-ayuda">Cada QR abre el pedido de brunch de su habitación y solo sirve para esa habitación. Se imprimen una vez. Si alguno se filtra, se cambia el secreto del servidor (ROOM_SECRET) y se vuelven a imprimir todos.</p>
+      <form class="brunch-tarjeta" data-form-qr>
+        <label for="habitaciones">Habitaciones</label>
+        <textarea id="habitaciones" rows="3" required placeholder="301-315, 401-415, 1001-1010"></textarea>
+        <small>Rangos o números separados por comas. {brunch.habitacion.ayuda}.</small>
+        <div class="brunch-acciones">
+          <button type="submit" class="brunch-boton">Generar</button>
+          <button type="button" class="brunch-boton brunch-boton--sec" data-imprimir hidden>Imprimir</button>
+        </div>
+      </form>
+      <p class="brunch-aviso" data-estado-qr role="status"></p>
+    </section>
+    <div class="brunch-qr-hoja" data-hoja></div>
+    <template data-plantilla-qr>
+      <article class="brunch-qr">
+        <img src="/images/ghost-firma.jpg" width="56" height="56" alt="Ghost Specialty Coffee">
+        <p class="brunch-qr-titulo">Pide tu brunch</p>
+        <canvas width="360" height="360" aria-hidden="true"></canvas>
+        <p class="brunch-qr-hab" data-hab></p>
+        <p class="brunch-qr-texto">Escanea con la cámara de tu celular. De {brunch.horario.desde}:00 a {brunch.horario.hasta}:00.</p>
+      </article>
+    </template>
+  </main>
+</BaseLayout>
+<script>
+  import { initQr } from '../../lib/brunch-qr';
+  initQr();
+</script>

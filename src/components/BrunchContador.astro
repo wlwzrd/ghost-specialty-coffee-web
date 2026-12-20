@@ -1,0 +1,10 @@
+---
+// Campo "Número de personas" con botones − y +.
+import { brunch } from '../data/brunch';
+---
+<label for="personas">Número de personas *</label>
+<div class="brunch-contador">
+  <button type="button" class="brunch-boton brunch-boton--sec" data-menos aria-label="Una persona menos">−</button>
+  <input id="personas" name="personas" type="number" inputmode="numeric" min="1" max={brunch.maxPersonas} value="1" required>
+  <button type="button" class="brunch-boton brunch-boton--sec" data-mas aria-label="Una persona más">+</button>
+</div>

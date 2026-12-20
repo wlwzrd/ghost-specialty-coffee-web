@@ -2,7 +2,7 @@
 // Helvetica es la fuente estándar del PDF con las mismas medidas que Arial (manual de marca: solo Arial).
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { readFileSync } from 'node:fs';
-import { menu, pesos } from './pedido.mjs';
+import { menu, pesos, ENTREGAS } from './pedido.mjs';
 
 const logoGhost = readFileSync(new URL('../assets/ghost-firma.jpg', import.meta.url));
 const TINTA = rgb(0.067, 0.067, 0.067);
@@ -85,7 +85,11 @@ export async function crearPdf({ folio, pedido, sello }) {
   campo('Habitación', pedido.habitacion, MARGEN + col * 2, col - 10);
   campo('Personas', String(pedido.personas.length), MARGEN + col * 3, col - 10);
   y -= 34;
-  if (pedido.mesa) { campo('Mesa', pedido.mesa, MARGEN, col * 4); y -= 34; }
+  if (pedido.mesa || pedido.entrega) {
+    if (pedido.entrega) campo('Entrega', ENTREGAS[pedido.entrega], MARGEN, col * 2 - 10);
+    if (pedido.mesa) campo('Mesa', pedido.mesa, pedido.entrega ? MARGEN + col * 2 : MARGEN, col * 2);
+    y -= 34;
+  }
   regla(); y -= 16;
 
   // Tabla de selecciones por persona.

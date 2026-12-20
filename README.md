@@ -31,7 +31,7 @@ La CSP solo permite estilos y scripts de la propia web, así que no se pueden po
 
 ## Brunch del hotel
 
-`/hotel/breakfast` es el formulario que llenan y firman los huéspedes de bithotels El Peñón en la tablet de la barra. No sale en el menú ni en buscadores. Su servidor (PDF firmado, correo y registro) está en [aws/brunch/](aws/brunch/README.md), con los pasos para desplegarlo. El menú, el horario y la tarifa se cambian en `aws/brunch/src/menu.json`.
+`/hotel/brunch` es donde el huésped de bithotels El Peñón pide desde su habitación (con el QR del cuarto). `/hotel/breakfast` es la tablet de la barra: ve esos pedidos, toma pedidos en la barra y hace firmar al huésped al entregar. `/hotel/qr` imprime los QR. Ninguna sale en el menú ni en buscadores. Su servidor (PDF firmado, correo y registro) está en [aws/brunch/](aws/brunch/README.md), con los pasos para desplegarlo. El menú, el horario y la tarifa se cambian en `aws/brunch/src/menu.json`.
 
 ## Trabajar en local
 
